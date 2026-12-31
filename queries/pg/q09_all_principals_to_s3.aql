@@ -1,0 +1,14 @@
+// Q9 - Resource-type blast radius: all paths from all principals (incl. indirect)
+//      to S3 buckets
+// Port: graph name 'graph' -> 'IAM_DEMO'; WITH added for the anonymous first leg.
+WITH aws_iam_role, aws_iam_user
+FOR s3 IN aws_s3_bucket
+  FILTER s3.tenant_id == 2 AND s3.is_retired == false
+  FOR role, canAccess, canAccessPath IN 1 INBOUND s3 HAS_ACCESS
+    FILTER role.tenant_id == 2 AND
+      role.is_retired == false AND
+      canAccess.source_kind == "aws_iam_role"
+    FOR node, edge, p IN 1..2 INBOUND role GRAPH 'IAM_DEMO'
+      LIMIT 5000
+      RETURN {vertices: APPEND(canAccessPath.vertices, p.vertices),
+              edges: APPEND(canAccessPath.edges, p.edges)}

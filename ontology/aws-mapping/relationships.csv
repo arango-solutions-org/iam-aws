@@ -1,0 +1,172 @@
+edge,from_collection,to_collection,subject_class,property,object_class,direction,status,note
+LINKED_TO,aws_autoscaling_group,aws_elb_load_balancer,aws:AutoScalingGroup,aws:attachedTo,iamx:ClassicLoadBalancer,forward,mapped,The group registers its instances with the load balancer.
+LINKED_TO,aws_autoscaling_group,aws_subnet,aws:AutoScalingGroup,aws:dependsOn,aws:Subnet,forward,mapped,The group launches into these subnets; aws has no more specific term (attachedToSubnet is for network interfaces).
+LINKED_TO,aws_ebs_snapshot,aws_ebs_volume,aws:EBSSnapshot,aws:createdFrom,aws:EBSVolume,forward,mapped,The snapshot was taken from the volume.
+LINKED_TO,aws_ec2_instance,aws_iam_instance_profile,aws:EC2Instance,aws:hasInstanceProfile,aws:IAMInstanceProfile,forward,mapped,
+LINKED_TO,aws_ecs_container_instance,aws_ec2_instance,aws:ECSContainerInstance,iamx:runsOn,aws:EC2Instance,forward,extension,The container instance is the ECS agent running on that EC2 instance.
+LINKED_TO,aws_ecs_service,aws_ecs_task_definition,aws:ECSService,aws:hasTaskDefinition,aws:ECSTaskDefinition,forward,mapped,
+LINKED_TO,aws_ecs_service,aws_iam_role,aws:ECSService,aws:hasExecutionRole,aws:IAMRole,forward,mapped,
+LINKED_TO,aws_ecs_task,aws_ecs_task_definition,aws:ECSTask,aws:uses,aws:ECSTaskDefinition,forward,mapped,The task is an instance of the definition; aws:hasTaskDefinition is declared for services only.
+LINKED_TO,aws_ecs_task_definition,aws_iam_role,aws:ECSTaskDefinition,aws:hasTaskExecutionRole,aws:IAMRole,forward,mapped,
+LINKED_TO,aws_eks_cluster,aws_iam_role,aws:EKSCluster,aws:hasExecutionRole,aws:IAMRole,forward,mapped,
+LINKED_TO,aws_eks_nodegroup,aws_eks_cluster,aws:EKSCluster,aws:hasNodeGroup,aws:EKSNodeGroup,inverse,mapped,aws states it from the cluster's side.
+LINKED_TO,aws_eks_nodegroup,aws_iam_role,aws:EKSNodeGroup,aws:hasExecutionRole,aws:IAMRole,forward,mapped,
+LINKED_TO,aws_kms_alias,aws_kms,aws:KMSAlias,aws:targetKeyId,aws:KMSKey,forward,mapped,
+LINKED_TO,aws_lambda_function,aws_iam_role,aws:LambdaFunction,aws:hasExecutionRole,aws:IAMRole,forward,mapped,Used by q05 and q11.
+LINKED_TO,aws_sqs_queue,aws_sqs_queue,aws:SQSQueue,aws:sendsToQueue,aws:SQSQueue,forward,mapped,Read as a dead-letter redrive from one queue to another; confirm.
+ACTS_AS,aws_iam_instance_profile,aws_iam_role,aws:IAMInstanceProfile,aws:hasRole,aws:IAMRole,forward,mapped,The role an instance profile carries.
+BOUND_TO,aws_ebs_volume,aws_ec2_instance,aws:EBSVolume,aws:attachedTo,aws:EC2Instance,forward,mapped,
+BOUND_TO,aws_elastic_ip,aws_ec2_instance,aws:ElasticIP,aws:attachedTo,aws:EC2Instance,forward,mapped,
+BOUND_TO,aws_eni,aws_ec2_instance,aws:NetworkInterface,aws:attachedTo,aws:EC2Instance,forward,mapped,
+BOUND_TO,aws_eni,aws_elastic_ip,aws:NetworkInterface,aws:attachedTo,aws:ElasticIP,forward,mapped,
+BOUND_TO,aws_iam_aws_managed_policy,aws_iam_group,aws:IAMGroup,aws:hasPolicyAttachment,aws:AWSManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_iam_aws_managed_policy,aws_iam_role,aws:IAMRole,aws:hasPolicyAttachment,aws:AWSManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_iam_aws_managed_policy,aws_iam_user,aws:IAMUser,aws:hasPolicyAttachment,aws:AWSManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_iam_policy,aws_iam_group,aws:IAMGroup,aws:hasPolicyAttachment,aws:CustomerManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_iam_policy,aws_iam_role,aws:IAMRole,aws:hasPolicyAttachment,aws:CustomerManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_iam_policy,aws_iam_user,aws:IAMUser,aws:hasPolicyAttachment,aws:CustomerManagedPolicy,inverse,mapped,aws states it from the identity's side.
+BOUND_TO,aws_rds_db_snapshot,aws_rds_instance,aws:RDSSnapshot,aws:createdFrom,aws:RDSInstance,forward,mapped,The snapshot was taken from the instance; aws:attachedTo is the literal alternative.
+BOUND_TO,aws_route_table,aws_vpc,aws:RouteTable,aws:belongsToVPC,aws:VPC,forward,mapped,
+BOUND_TO,aws_subnet,aws_elbv2_load_balancer,aws:Subnet,aws:attachedTo,iamx:ELBv2LoadBalancer,forward,mapped,
+BOUND_TO,aws_subnet,aws_network_acl,aws:Subnet,aws:attachedTo,aws:NetworkACL,forward,mapped,
+BOUND_TO,aws_vpc_internet_gateway,aws_vpc,aws:InternetGateway,aws:attachedTo,aws:VPC,forward,mapped,
+HAS_ACCESS,aws_iam_role,aws_dynamodb,aws:IAMRole,aws:hasEffectiveAccess,aws:DynamoDBTable,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_ec2_instance,aws:IAMRole,aws:hasEffectiveAccess,aws:EC2Instance,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_eni,aws:IAMRole,aws:hasEffectiveAccess,aws:NetworkInterface,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_iam_group,aws:IAMRole,aws:hasEffectiveAccess,aws:IAMGroup,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_iam_instance_profile,aws:IAMRole,aws:hasEffectiveAccess,aws:IAMInstanceProfile,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_iam_role,aws:IAMRole,aws:hasEffectiveAccess,aws:IAMRole,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_iam_user,aws:IAMRole,aws:hasEffectiveAccess,aws:IAMUser,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_lambda_function,aws:IAMRole,aws:hasEffectiveAccess,aws:LambdaFunction,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_rds_cluster,aws:IAMRole,aws:hasEffectiveAccess,aws:RDSCluster,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_rds_instance,aws:IAMRole,aws:hasEffectiveAccess,aws:RDSInstance,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_role,aws_s3_bucket,aws:IAMRole,aws:hasEffectiveAccess,aws:S3Bucket,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_dynamodb,aws:IAMUser,aws:hasEffectiveAccess,aws:DynamoDBTable,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_ec2_instance,aws:IAMUser,aws:hasEffectiveAccess,aws:EC2Instance,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_eni,aws:IAMUser,aws:hasEffectiveAccess,aws:NetworkInterface,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_iam_group,aws:IAMUser,aws:hasEffectiveAccess,aws:IAMGroup,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_iam_instance_profile,aws:IAMUser,aws:hasEffectiveAccess,aws:IAMInstanceProfile,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_iam_role,aws:IAMUser,aws:hasEffectiveAccess,aws:IAMRole,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_iam_user,aws:IAMUser,aws:hasEffectiveAccess,aws:IAMUser,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_lambda_function,aws:IAMUser,aws:hasEffectiveAccess,aws:LambdaFunction,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_rds_instance,aws:IAMUser,aws:hasEffectiveAccess,aws:RDSInstance,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_redshift_cluster,aws:IAMUser,aws:hasEffectiveAccess,aws:RedshiftCluster,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+HAS_ACCESS,aws_iam_user,aws_s3_bucket,aws:IAMUser,aws:hasEffectiveAccess,aws:S3Bucket,forward,mapped,The parent of canRead / canWrite: allowed at least one action on the resource.
+MAY_ASSUME,aws_iam_role,aws_iam_role,aws:IAMRole,aws:canAssumeRole,aws:IAMRole,forward,mapped,
+MAY_ASSUME,aws_iam_user,aws_iam_role,aws:IAMUser,aws:canAssumeRole,aws:IAMRole,forward,mapped,
+MANAGES_PERMISSIONS,aws_iam_role,aws_dynamodb,aws:IAMRole,aws:canManagePermissions,aws:DynamoDBTable,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_eni,aws:IAMRole,aws:canManagePermissions,aws:NetworkInterface,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_iam_group,aws:IAMRole,aws:canManagePermissions,aws:IAMGroup,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_iam_policy,aws:IAMRole,aws:canManagePermissions,aws:CustomerManagedPolicy,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_iam_role,aws:IAMRole,aws:canManagePermissions,aws:IAMRole,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_iam_user,aws:IAMRole,aws:canManagePermissions,aws:IAMUser,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_lambda_function,aws:IAMRole,aws:canManagePermissions,aws:LambdaFunction,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_rds_instance,aws:IAMRole,aws:canManagePermissions,aws:RDSInstance,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_s3_bucket,aws:IAMRole,aws:canManagePermissions,aws:S3Bucket,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_role,aws_vpc_endpoint,aws:IAMRole,aws:canManagePermissions,aws:VPCEndpoint,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_dynamodb,aws:IAMUser,aws:canManagePermissions,aws:DynamoDBTable,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_eni,aws:IAMUser,aws:canManagePermissions,aws:NetworkInterface,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_iam_policy,aws:IAMUser,aws:canManagePermissions,aws:CustomerManagedPolicy,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_iam_role,aws:IAMUser,aws:canManagePermissions,aws:IAMRole,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_iam_user,aws:IAMUser,aws:canManagePermissions,aws:IAMUser,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_lambda_function,aws:IAMUser,aws:canManagePermissions,aws:LambdaFunction,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_rds_instance,aws:IAMUser,aws:canManagePermissions,aws:RDSInstance,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_redshift_cluster,aws:IAMUser,aws:canManagePermissions,aws:RedshiftCluster,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_s3_bucket,aws:IAMUser,aws:canManagePermissions,aws:S3Bucket,forward,exact,
+MANAGES_PERMISSIONS,aws_iam_user,aws_vpc_endpoint,aws:IAMUser,aws:canManagePermissions,aws:VPCEndpoint,forward,exact,
+MAY_READ,aws_iam_role,aws_dynamodb,aws:IAMRole,aws:canRead,aws:DynamoDBTable,forward,exact,
+MAY_READ,aws_iam_role,aws_ec2_instance,aws:IAMRole,aws:canRead,aws:EC2Instance,forward,exact,
+MAY_READ,aws_iam_role,aws_iam_group,aws:IAMRole,aws:canRead,aws:IAMGroup,forward,exact,
+MAY_READ,aws_iam_role,aws_iam_instance_profile,aws:IAMRole,aws:canRead,aws:IAMInstanceProfile,forward,exact,
+MAY_READ,aws_iam_role,aws_iam_policy,aws:IAMRole,aws:canRead,aws:CustomerManagedPolicy,forward,exact,
+MAY_READ,aws_iam_role,aws_iam_role,aws:IAMRole,aws:canRead,aws:IAMRole,forward,exact,
+MAY_READ,aws_iam_role,aws_iam_user,aws:IAMRole,aws:canRead,aws:IAMUser,forward,exact,
+MAY_READ,aws_iam_role,aws_lambda_function,aws:IAMRole,aws:canRead,aws:LambdaFunction,forward,exact,
+MAY_READ,aws_iam_role,aws_rds_cluster,aws:IAMRole,aws:canRead,aws:RDSCluster,forward,exact,
+MAY_READ,aws_iam_role,aws_rds_instance,aws:IAMRole,aws:canRead,aws:RDSInstance,forward,exact,
+MAY_READ,aws_iam_role,aws_s3_bucket,aws:IAMRole,aws:canRead,aws:S3Bucket,forward,exact,
+MAY_READ,aws_iam_user,aws_dynamodb,aws:IAMUser,aws:canRead,aws:DynamoDBTable,forward,exact,
+MAY_READ,aws_iam_user,aws_ec2_instance,aws:IAMUser,aws:canRead,aws:EC2Instance,forward,exact,
+MAY_READ,aws_iam_user,aws_iam_instance_profile,aws:IAMUser,aws:canRead,aws:IAMInstanceProfile,forward,exact,
+MAY_READ,aws_iam_user,aws_iam_policy,aws:IAMUser,aws:canRead,aws:CustomerManagedPolicy,forward,exact,
+MAY_READ,aws_iam_user,aws_iam_role,aws:IAMUser,aws:canRead,aws:IAMRole,forward,exact,
+MAY_READ,aws_iam_user,aws_iam_user,aws:IAMUser,aws:canRead,aws:IAMUser,forward,exact,
+MAY_READ,aws_iam_user,aws_lambda_function,aws:IAMUser,aws:canRead,aws:LambdaFunction,forward,exact,
+MAY_READ,aws_iam_user,aws_rds_instance,aws:IAMUser,aws:canRead,aws:RDSInstance,forward,exact,
+MAY_READ,aws_iam_user,aws_redshift_cluster,aws:IAMUser,aws:canRead,aws:RedshiftCluster,forward,exact,
+MAY_READ,aws_iam_user,aws_s3_bucket,aws:IAMUser,aws:canRead,aws:S3Bucket,forward,exact,
+MAY_WRITE,aws_iam_role,aws_dynamodb,aws:IAMRole,aws:canWrite,aws:DynamoDBTable,forward,exact,
+MAY_WRITE,aws_iam_role,aws_ec2_instance,aws:IAMRole,aws:canWrite,aws:EC2Instance,forward,exact,
+MAY_WRITE,aws_iam_role,aws_eni,aws:IAMRole,aws:canWrite,aws:NetworkInterface,forward,exact,
+MAY_WRITE,aws_iam_role,aws_iam_group,aws:IAMRole,aws:canWrite,aws:IAMGroup,forward,exact,
+MAY_WRITE,aws_iam_role,aws_iam_instance_profile,aws:IAMRole,aws:canWrite,aws:IAMInstanceProfile,forward,exact,
+MAY_WRITE,aws_iam_role,aws_iam_policy,aws:IAMRole,aws:canWrite,aws:CustomerManagedPolicy,forward,exact,
+MAY_WRITE,aws_iam_role,aws_iam_role,aws:IAMRole,aws:canWrite,aws:IAMRole,forward,exact,
+MAY_WRITE,aws_iam_role,aws_iam_user,aws:IAMRole,aws:canWrite,aws:IAMUser,forward,exact,
+MAY_WRITE,aws_iam_role,aws_lambda_function,aws:IAMRole,aws:canWrite,aws:LambdaFunction,forward,exact,
+MAY_WRITE,aws_iam_role,aws_rds_cluster,aws:IAMRole,aws:canWrite,aws:RDSCluster,forward,exact,
+MAY_WRITE,aws_iam_role,aws_rds_instance,aws:IAMRole,aws:canWrite,aws:RDSInstance,forward,exact,
+MAY_WRITE,aws_iam_role,aws_s3_bucket,aws:IAMRole,aws:canWrite,aws:S3Bucket,forward,exact,
+MAY_WRITE,aws_iam_role,aws_vpc_endpoint,aws:IAMRole,aws:canWrite,aws:VPCEndpoint,forward,exact,
+MAY_WRITE,aws_iam_user,aws_dynamodb,aws:IAMUser,aws:canWrite,aws:DynamoDBTable,forward,exact,
+MAY_WRITE,aws_iam_user,aws_ec2_instance,aws:IAMUser,aws:canWrite,aws:EC2Instance,forward,exact,
+MAY_WRITE,aws_iam_user,aws_eni,aws:IAMUser,aws:canWrite,aws:NetworkInterface,forward,exact,
+MAY_WRITE,aws_iam_user,aws_iam_instance_profile,aws:IAMUser,aws:canWrite,aws:IAMInstanceProfile,forward,exact,
+MAY_WRITE,aws_iam_user,aws_iam_policy,aws:IAMUser,aws:canWrite,aws:CustomerManagedPolicy,forward,exact,
+MAY_WRITE,aws_iam_user,aws_iam_role,aws:IAMUser,aws:canWrite,aws:IAMRole,forward,exact,
+MAY_WRITE,aws_iam_user,aws_iam_user,aws:IAMUser,aws:canWrite,aws:IAMUser,forward,exact,
+MAY_WRITE,aws_iam_user,aws_lambda_function,aws:IAMUser,aws:canWrite,aws:LambdaFunction,forward,exact,
+MAY_WRITE,aws_iam_user,aws_rds_instance,aws:IAMUser,aws:canWrite,aws:RDSInstance,forward,exact,
+MAY_WRITE,aws_iam_user,aws_redshift_cluster,aws:IAMUser,aws:canWrite,aws:RedshiftCluster,forward,exact,
+MAY_WRITE,aws_iam_user,aws_s3_bucket,aws:IAMUser,aws:canWrite,aws:S3Bucket,forward,exact,
+MAY_WRITE,aws_iam_user,aws_vpc_endpoint,aws:IAMUser,aws:canWrite,aws:VPCEndpoint,forward,exact,
+CONTAINS,aws_autoscaling_group,aws_ec2_instance,aws:AutoScalingGroup,aws:contains,aws:EC2Instance,forward,exact,
+CONTAINS,aws_ecs_cluster,aws_ecs_container_instance,aws:ECSCluster,aws:contains,aws:ECSContainerInstance,forward,exact,
+CONTAINS,aws_ecs_cluster,aws_ecs_service,aws:ECSCluster,aws:contains,aws:ECSService,forward,exact,
+CONTAINS,aws_ecs_cluster,aws_ecs_task,aws:ECSCluster,aws:contains,aws:ECSTask,forward,exact,
+CONTAINS,aws_rds_cluster,aws_rds_instance,aws:RDSCluster,aws:contains,aws:RDSInstance,forward,exact,
+CONTAINS,aws_security_group,aws_security_group_rule,aws:EC2SecurityGroup,aws:hasSecurityGroupRule,aws:SecurityGroupRule,forward,mapped,The specific sub-property of aws:contains for this pair.
+CONTAINS,aws_subnet,aws_ec2_instance,aws:Subnet,aws:contains,aws:EC2Instance,forward,exact,
+CONTAINS,aws_subnet,aws_elb_load_balancer,aws:Subnet,aws:contains,iamx:ClassicLoadBalancer,forward,exact,
+CONTAINS,aws_subnet,aws_eni,aws:Subnet,aws:contains,aws:NetworkInterface,forward,exact,
+CONTAINS,aws_subnet,aws_vpc_endpoint,aws:Subnet,aws:contains,aws:VPCEndpoint,forward,exact,
+CONTAINS,aws_subnet,aws_vpc_nat_gateway,aws:Subnet,aws:contains,aws:NATGateway,forward,exact,
+CONTAINS,aws_vpc,aws_ec2_instance,aws:EC2Instance,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_eks_cluster,aws:EKSCluster,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_elb_load_balancer,iamx:ClassicLoadBalancer,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_elbv2_load_balancer,iamx:ELBv2LoadBalancer,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_elbv2_target_group,aws:ELBv2TargetGroup,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_eni,aws:NetworkInterface,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_network_acl,aws:NetworkACL,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_redshift_cluster,aws:RedshiftCluster,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_subnet,aws:Subnet,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_vpc_endpoint,aws:VPCEndpoint,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+CONTAINS,aws_vpc,aws_vpc_nat_gateway,aws:NATGateway,aws:belongsToVPC,aws:VPC,inverse,mapped,aws states VPC membership from the resource.
+GOVERNS,aws_security_group,aws_ec2_instance,aws:EC2SecurityGroup,aws:controls,aws:EC2Instance,forward,exact,
+GOVERNS,aws_security_group,aws_elb_load_balancer,aws:EC2SecurityGroup,aws:controls,iamx:ClassicLoadBalancer,forward,exact,
+GOVERNS,aws_security_group,aws_elbv2_load_balancer,aws:EC2SecurityGroup,aws:controls,iamx:ELBv2LoadBalancer,forward,exact,
+GOVERNS,aws_security_group,aws_eni,aws:EC2SecurityGroup,aws:controls,aws:NetworkInterface,forward,exact,
+SEALED_BY,aws_secretsmanager_secret,aws_kms,aws:SecretsManagerSecret,aws:encryptedWith,aws:KMSKey,forward,exact,
+SEALS,aws_kms,aws_docdb_cluster,aws:DocumentDBCluster,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_dynamodb,aws:DynamoDBTable,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_ebs_snapshot,aws:EBSSnapshot,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_ebs_volume,aws:EBSVolume,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_ecr_repository,aws:ECRRepository,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_efs_file_system,aws:EFSFileSystem,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+SEALS,aws_kms,aws_rds_db_snapshot,aws:RDSSnapshot,aws:encryptedWith,aws:KMSKey,inverse,mapped,"Same fact as SEALED_BY, stated from the key's side in the data."
+RUNS_ON,aws_ecs_task,aws_ecs_container_instance,aws:ECSTask,iamx:runsOn,aws:ECSContainerInstance,forward,extension,aws:runsOnCluster is for clusters; a container instance is not one.
+BALANCES,aws_elb_load_balancer,aws_ec2_instance,iamx:ClassicLoadBalancer,iamx:loadBalances,aws:EC2Instance,forward,extension,No aws term for a load balancer's targets.
+BALANCES,aws_elbv2_load_balancer,aws_elbv2_target_group,iamx:ELBv2LoadBalancer,iamx:loadBalances,aws:ELBv2TargetGroup,forward,extension,No aws term for a load balancer's targets.
+LOGS_TO,aws_elbv2_load_balancer,aws_s3_bucket,iamx:ELBv2LoadBalancer,iamx:logsTo,aws:S3Bucket,forward,extension,Access-log delivery to a bucket; aws:logsActivityOf is for CloudTrail.
+ROUTES_TO,aws_route_table,aws_ec2_instance,aws:RouteTable,aws:routesTrafficThrough,aws:EC2Instance,forward,mapped,
+ROUTES_TO,aws_route_table,aws_eni,aws:RouteTable,aws:routesTrafficThrough,aws:NetworkInterface,forward,mapped,
+ROUTES_TO,aws_route_table,aws_subnet,aws:RouteTable,aws:routesTrafficThrough,aws:Subnet,forward,mapped,
+ROUTES_TO,aws_route_table,aws_vpc_endpoint,aws:RouteTable,aws:routesTrafficThrough,aws:VPCEndpoint,forward,mapped,
+ROUTES_TO,aws_route_table,aws_vpc_internet_gateway,aws:RouteTable,aws:routesTrafficThrough,aws:InternetGateway,forward,mapped,
+ROUTES_TO,aws_route_table,aws_vpc_nat_gateway,aws:RouteTable,aws:routesTrafficThrough,aws:NATGateway,forward,mapped,
+OWNS,aws_iam_group,aws_iam_group_inline_policy,aws:IAMGroup,aws:hasPolicy,iamx:GroupInlinePolicy,forward,mapped,An inline policy embedded in the identity.
+OWNS,aws_iam_role,aws_iam_role_inline_policy,aws:IAMRole,aws:hasPolicy,iamx:RoleInlinePolicy,forward,mapped,An inline policy embedded in the identity.
+OWNS,aws_iam_user,aws_iam_user_inline_policy,aws:IAMUser,aws:hasPolicy,iamx:UserInlinePolicy,forward,mapped,An inline policy embedded in the identity.
+FRONTED_BY,aws_iam_role,aws_account_admin,aws:IAMRole,iamx:proxiedBy,iamx:AccountAdmin,forward,extension,No aws term; meaning to be confirmed with the account-admin class.
+TRUSTS,aws_iam_role,aws_iam_role,aws:IAMRole,iamx:trusts,aws:IAMRole,forward,extension,aws models trust through an IAMTrustPolicy node (hasTrustRelationship); this is the direct role-to-principal link.
+USES,aws_ec2_instance,aws_ami,aws:EC2Instance,aws:uses,aws:EC2AMI,forward,exact,

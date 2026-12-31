@@ -1,0 +1,4 @@
+# Optional extras for scripts/build_ontology.py (it degrades gracefully without them).
+-r requirements.txt
+arangodb-schema-analyzer>=0.17.0   # class/relationship inventory (collection-per-entity mode)
+openpyxl>=3.1                      # only for --crosscheck-xlsx

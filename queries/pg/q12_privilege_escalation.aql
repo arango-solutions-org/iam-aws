@@ -1,0 +1,24 @@
+// Q12 - Privilege escalation: paths where a low-privileged principal can escalate
+//       to an admin role via chained MAY_ASSUME
+// Port: unchanged apart from formatting (WITH already covered role/user).
+WITH aws_iam_role, aws_iam_user
+FOR admin IN aws_iam_role
+  FILTER admin.is_administrator == true
+  FILTER admin.tenant_id == 2
+  FILTER admin.is_retired == false
+  FILTER admin.record_state == 1
+  FOR v, e, p IN 1 INBOUND admin._id MAY_ASSUME
+    FILTER p.edges[*].source_kind ALL IN ["aws_iam_role", "aws_iam_user"]
+    COLLECT neighbor = v._id INTO g = {admin, e}
+    FOR r, e2, p2 IN 0..2 INBOUND neighbor MAY_ASSUME
+      PRUNE e2.source_kind == "aws_iam_user"
+      FILTER p2.edges[*].source_kind ALL IN ["aws_iam_role", "aws_iam_user"]
+      FILTER r.is_administrator == true
+      FILTER r.tenant_id == 2
+      FILTER r.is_retired == false
+      FILTER r.record_state == 1
+      FOR t IN g
+        RETURN {
+          vertices: APPEND([t.admin], p2.vertices),
+          edges: APPEND([t.e], p2.edges)
+        }

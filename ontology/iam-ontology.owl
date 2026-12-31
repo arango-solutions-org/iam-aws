@@ -1,0 +1,1874 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:iam="http://iam.demo/ontology#"
+>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#USES">
+    <rdfs:label>USES</rdfs:label>
+    <iam:implementedByCollection>USES</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_ami"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#storage_tier">
+    <rdfs:label>storage_tier</rdfs:label>
+    <iam:implementedByCollection>storage_tier</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ebs_snapshot"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#scheme">
+    <rdfs:label>scheme</rdfs:label>
+    <iam:implementedByCollection>scheme</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N08f9fccb43ab4807ba7cb620e1d3f1e9">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#source_dest_check">
+    <rdfs:label>source_dest_check</rdfs:label>
+    <iam:implementedByCollection>source_dest_check</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_eni"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#record_state">
+    <rdfs:label>record_state</rdfs:label>
+    <iam:implementedByCollection>record_state</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#create_time">
+    <rdfs:label>create_time</rdfs:label>
+    <iam:implementedByCollection>create_time</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#MAY_ASSUME">
+    <rdfs:label>MAY_ASSUME</rdfs:label>
+    <iam:implementedByCollection>MAY_ASSUME</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nbe61d78346f04424b8bb2f3c9687a998">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#name">
+    <rdfs:label>name</rdfs:label>
+    <iam:implementedByCollection>name</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#to_port">
+    <rdfs:label>to_port</rdfs:label>
+    <iam:implementedByCollection>to_port</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group_rule"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#load_balancer_type">
+    <rdfs:label>load_balancer_type</rdfs:label>
+    <iam:implementedByCollection>load_balancer_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#protocol">
+    <rdfs:label>protocol</rdfs:label>
+    <iam:implementedByCollection>protocol</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_target_group"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#TRUSTS">
+    <rdfs:label>TRUSTS</rdfs:label>
+    <iam:implementedByCollection>TRUSTS</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#launch_type">
+    <rdfs:label>launch_type</rdfs:label>
+    <iam:implementedByCollection>launch_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#group_name">
+    <rdfs:label>group_name</rdfs:label>
+    <iam:implementedByCollection>group_name</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#environment">
+    <rdfs:label>environment</rdfs:label>
+    <iam:implementedByCollection>environment</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#type">
+    <rdfs:label>type</rdfs:label>
+    <iam:implementedByCollection>type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#private_ip_address">
+    <rdfs:label>private_ip_address</rdfs:label>
+    <iam:implementedByCollection>private_ip_address</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elastic_ip"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#owner">
+    <rdfs:label>owner</rdfs:label>
+    <iam:implementedByCollection>owner</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#kms_master_key_id">
+    <rdfs:label>kms_master_key_id</rdfs:label>
+    <iam:implementedByCollection>kms_master_key_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_s3_bucket"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#SEALS">
+    <rdfs:label>SEALS</rdfs:label>
+    <iam:implementedByCollection>SEALS</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_kms"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N662481ccca314a65a1694f900f4e33ad">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_docdb_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_snapshot"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_volume"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecr_repository"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_efs_file_system"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_db_snapshot"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#is_administrator">
+    <rdfs:label>is_administrator</rdfs:label>
+    <iam:implementedByCollection>is_administrator</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nd26b065db3cf44beaa2f9bb039d73c85">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#domain">
+    <rdfs:label>domain</rdfs:label>
+    <iam:implementedByCollection>domain</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elastic_ip"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#FRONTED_BY">
+    <rdfs:label>FRONTED_BY</rdfs:label>
+    <iam:implementedByCollection>FRONTED_BY</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_account_admin"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#connectivity_type">
+    <rdfs:label>connectivity_type</rdfs:label>
+    <iam:implementedByCollection>connectivity_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://iam.demo/ontology#mappingStyle">
+    <rdfs:label>physical mapping style (arango-schema-analyzer)</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#ACTS_AS">
+    <rdfs:label>ACTS_AS</rdfs:label>
+    <iam:implementedByCollection>ACTS_AS</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_iam_instance_profile"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#last_scanned_at">
+    <rdfs:label>last_scanned_at</rdfs:label>
+    <iam:implementedByCollection>last_scanned_at</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#enforce_inbound_rules_on_private_link_traffic">
+    <rdfs:label>enforce_inbound_rules_on_private_link_traffic</rdfs:label>
+    <iam:implementedByCollection>enforce_inbound_rules_on_private_link_traffic</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#sensitive_data">
+    <rdfs:label>sensitive_data</rdfs:label>
+    <iam:implementedByCollection>sensitive_data</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#network_mode">
+    <rdfs:label>network_mode</rdfs:label>
+    <iam:implementedByCollection>network_mode</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task_definition"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#public_ip_address">
+    <rdfs:label>public_ip_address</rdfs:label>
+    <iam:implementedByCollection>public_ip_address</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elastic_ip"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#SEALED_BY">
+    <rdfs:label>SEALED_BY</rdfs:label>
+    <iam:implementedByCollection>SEALED_BY</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_secretsmanager_secret"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_kms"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#dns_name">
+    <rdfs:label>dns_name</rdfs:label>
+    <iam:implementedByCollection>dns_name</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#region">
+    <rdfs:label>region</rdfs:label>
+    <iam:implementedByCollection>region</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#route_table_id">
+    <rdfs:label>route_table_id</rdfs:label>
+    <iam:implementedByCollection>route_table_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_route_table"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#ip_address_type">
+    <rdfs:label>ip_address_type</rdfs:label>
+    <iam:implementedByCollection>ip_address_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N7d3084836dc443a5ba2b2d1260fcc785">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_target_group"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#RUNS_ON">
+    <rdfs:label>RUNS_ON</rdfs:label>
+    <iam:implementedByCollection>RUNS_ON</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_ecs_container_instance"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#status">
+    <rdfs:label>status</rdfs:label>
+    <iam:implementedByCollection>status</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N3dde8362fe55431397f180b1241cd153">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#is_publicly_accessible">
+    <rdfs:label>is_publicly_accessible</rdfs:label>
+    <iam:implementedByCollection>is_publicly_accessible</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 4/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N130d70b03122462d848a8ee0fd741268">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#cidr_block">
+    <rdfs:label>cidr_block</rdfs:label>
+    <iam:implementedByCollection>cidr_block</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nf13841198bda4535af8feb120725c75f">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#port">
+    <rdfs:label>port</rdfs:label>
+    <iam:implementedByCollection>port</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_target_group"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#ip_protocol">
+    <rdfs:label>ip_protocol</rdfs:label>
+    <iam:implementedByCollection>ip_protocol</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group_rule"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#state">
+    <rdfs:label>state</rdfs:label>
+    <iam:implementedByCollection>state</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 6/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N1f25c7fb985b4638b09fe81afad59f7a">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_snapshot"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_volume"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#default_encryption_type">
+    <rdfs:label>default_encryption_type</rdfs:label>
+    <iam:implementedByCollection>default_encryption_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_s3_bucket"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#update_time">
+    <rdfs:label>update_time</rdfs:label>
+    <iam:implementedByCollection>update_time</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#group_id">
+    <rdfs:label>group_id</rdfs:label>
+    <iam:implementedByCollection>group_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group_rule"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#ROUTES_TO">
+    <rdfs:label>ROUTES_TO</rdfs:label>
+    <iam:implementedByCollection>ROUTES_TO</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_route_table"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="Nbf6dfc52c2a04432958c3500708bfb2f">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_internet_gateway"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="http://iam.demo/ontology">
+    <rdfs:comment>IAM security graph schema ontology, generated from the live IAM_DEMO named graph. Synthetic-safe: attribute names only, no data values.</rdfs:comment>
+    <rdfs:comment>Class/relationship inventory generated by arango-schema-analyzer v0.17.0 in collection-per-entity mode (deterministic; confidence 0.1). Domain/range, datatype properties, and AWS alignment are enrichments layered on top.</rdfs:comment>
+    <rdfs:comment>Endpoint pairs: 171 from-&gt;to pairs (recorded in scripts/_schema.py). rdfs:domain and rdfs:range give each property's sources and targets as two independent lists, which alone would allow 434 combinations; 40 owl:allValuesFrom restrictions on the source classes narrow them to the pairs that occur.</rdfs:comment>
+    <rdfs:comment>Class hierarchy via alignment to the AWS Resource Ontology v0.6.0: 49/50 classes bridged with rdfs:subClassOf; unmatched (left flat): ['aws_account_admin'].</rdfs:comment>
+    <rdfs:comment>Non-scalar document attributes not modeled as datatype properties: ['private_ip_addresses', 'tags'].</rdfs:comment>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#is_default">
+    <rdfs:label>is_default</rdfs:label>
+    <iam:implementedByCollection>is_default</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_vpc"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#tenant_id">
+    <rdfs:label>tenant_id</rdfs:label>
+    <iam:implementedByCollection>tenant_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#LOGS_TO">
+    <rdfs:label>LOGS_TO</rdfs:label>
+    <iam:implementedByCollection>LOGS_TO</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+    <rdfs:range rdf:resource="http://iam.demo/ontology#aws_s3_bucket"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#registered_by">
+    <rdfs:label>registered_by</rdfs:label>
+    <iam:implementedByCollection>registered_by</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task_definition"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#volume_type">
+    <rdfs:label>volume_type</rdfs:label>
+    <iam:implementedByCollection>volume_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ebs_volume"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#protocol_version">
+    <rdfs:label>protocol_version</rdfs:label>
+    <iam:implementedByCollection>protocol_version</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_target_group"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#volume_id">
+    <rdfs:label>volume_id</rdfs:label>
+    <iam:implementedByCollection>volume_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ebs_snapshot"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#account_id">
+    <rdfs:label>account_id</rdfs:label>
+    <iam:implementedByCollection>account_id</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#is_retired">
+    <rdfs:label>is_retired</rdfs:label>
+    <iam:implementedByCollection>is_retired</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#encrypted">
+    <rdfs:label>encrypted</rdfs:label>
+    <iam:implementedByCollection>encrypted</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 2/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N9c9146fd34b04308b0527fffbd1ad18d">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_snapshot"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_volume"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#resource_uid">
+    <rdfs:label>resource_uid</rdfs:label>
+    <iam:implementedByCollection>resource_uid</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 50/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#target_type">
+    <rdfs:label>target_type</rdfs:label>
+    <iam:implementedByCollection>target_type</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_elbv2_target_group"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#requires_compatibilities">
+    <rdfs:label>requires_compatibilities</rdfs:label>
+    <iam:implementedByCollection>requires_compatibilities</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task_definition"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#cluster_availability_status">
+    <rdfs:label>cluster_availability_status</rdfs:label>
+    <iam:implementedByCollection>cluster_availability_status</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_redshift_cluster"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#sqs_managed_sse_enabled">
+    <rdfs:label>sqs_managed_sse_enabled</rdfs:label>
+    <iam:implementedByCollection>sqs_managed_sse_enabled</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_sqs_queue"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#from_port">
+    <rdfs:label>from_port</rdfs:label>
+    <iam:implementedByCollection>from_port</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group_rule"/>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#GOVERNS">
+    <rdfs:label>GOVERNS</rdfs:label>
+    <iam:implementedByCollection>GOVERNS</iam:implementedByCollection>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_security_group"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N39022a21d8ce4b87a0be859fec037a3c">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#pid_mode">
+    <rdfs:label>pid_mode</rdfs:label>
+    <iam:implementedByCollection>pid_mode</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ecs_task_definition"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://iam.demo/ontology#volume_size">
+    <rdfs:label>volume_size</rdfs:label>
+    <iam:implementedByCollection>volume_size</iam:implementedByCollection>
+    <rdfs:comment>Document attribute observed on 1/50 vertex collections (sampled 200 docs each).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="http://iam.demo/ontology#aws_ebs_snapshot"/>
+  </owl:DatatypeProperty>
+  <owl:AnnotationProperty rdf:about="http://iam.demo/ontology#implementedByCollection">
+    <rdfs:label>implemented by ArangoDB collection</rdfs:label>
+  </owl:AnnotationProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_aws_managed_policy">
+    <rdfs:label>aws_iam_aws_managed_policy</rdfs:label>
+    <rdfs:label>AwsIamAwsManagedPolicy</rdfs:label>
+    <iam:implementedByCollection>aws_iam_aws_managed_policy</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Ne46cb0a8a2464688a10702255987ac37">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nd5f8edcbd1ae4335aeb7a290f3dd588e">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSManagedPolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EC2Instance">
+    <rdfs:label>EC2 Instance</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMUser">
+    <rdfs:label>IAM User</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMEntity"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_elb_load_balancer">
+    <rdfs:label>aws_elb_load_balancer</rdfs:label>
+    <rdfs:label>AwsElbLoadBalancer</rdfs:label>
+    <iam:implementedByCollection>aws_elb_load_balancer</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N973fae922d064bd8a07849101b1eed4c">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BALANCES"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EC2LoadBalancer"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#LambdaFunction">
+    <rdfs:label>Lambda Function</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer">
+    <rdfs:label>aws_elbv2_load_balancer</rdfs:label>
+    <rdfs:label>AwsElbv2LoadBalancer</rdfs:label>
+    <iam:implementedByCollection>aws_elbv2_load_balancer</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nf3b00860bd05425e81dd181360422522">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BALANCES"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_elbv2_target_group"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EC2LoadBalancer"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_rds_db_snapshot">
+    <rdfs:label>aws_rds_db_snapshot</rdfs:label>
+    <rdfs:label>AwsRdsDbSnapshot</rdfs:label>
+    <iam:implementedByCollection>aws_rds_db_snapshot</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nda231fb2becc4a768f7dcc42377ee540">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_rds_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#RDSSnapshot"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#VPC">
+    <rdfs:label>VPC</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_subnet">
+    <rdfs:label>aws_subnet</rdfs:label>
+    <rdfs:label>AwsSubnet</rdfs:label>
+    <iam:implementedByCollection>aws_subnet</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N21d310e8a4534c86a34e3434e699e4cb">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nf4cc0bde281940108830a6f3fa4db81e">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_network_acl"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N76863438206e432183d7adb2618d3383">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nc10d3ab4eb174e0fa73f4d9d5d226352">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#Subnet"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_s3_bucket">
+    <rdfs:label>aws_s3_bucket</rdfs:label>
+    <rdfs:label>AwsS3Bucket</rdfs:label>
+    <iam:implementedByCollection>aws_s3_bucket</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#S3Bucket"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#MANAGES_PERMISSIONS">
+    <rdfs:label>MANAGES_PERMISSIONS</rdfs:label>
+    <iam:implementedByCollection>MANAGES_PERMISSIONS</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nd8be34544f974177b35e58cd6005ac20">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N73ecb4a97a2940f98cad58db49873f4e">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#NetworkInterface">
+    <rdfs:label>Network Interface</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_kms">
+    <rdfs:label>aws_kms</rdfs:label>
+    <rdfs:label>AwsKm</rdfs:label>
+    <iam:implementedByCollection>aws_kms</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#KMSKey"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway">
+    <rdfs:label>aws_vpc_nat_gateway</rdfs:label>
+    <rdfs:label>AwsVpcNatGateway</rdfs:label>
+    <iam:implementedByCollection>aws_vpc_nat_gateway</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NATGateway"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ec2_instance">
+    <rdfs:label>aws_ec2_instance</rdfs:label>
+    <rdfs:label>AwsEc2Instance</rdfs:label>
+    <iam:implementedByCollection>aws_ec2_instance</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N1d4810dec3ba490ebf8b39ad81f15eae">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_instance_profile"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EC2Instance"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECSContainerInstance">
+    <rdfs:label>ECS Container Instance</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_policy">
+    <rdfs:label>aws_iam_policy</rdfs:label>
+    <rdfs:label>AwsIamPolicy</rdfs:label>
+    <iam:implementedByCollection>aws_iam_policy</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N0021c574c4914577b6e2698e8e5552c2">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N7dfe8bda3b8244539457dfa7e4068340">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMPolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_user">
+    <rdfs:label>aws_iam_user</rdfs:label>
+    <rdfs:label>AwsIamUser</rdfs:label>
+    <iam:implementedByCollection>aws_iam_user</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N27a34fe3f0d5436799e91bac0ce51b91">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#HAS_ACCESS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Na9f3c3072ecd4ebd8583e2c4975a93c2">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N7bc92d5e1545455f95e23d41f17118fc">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MANAGES_PERMISSIONS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nc4564210072d488e9b95fdde16dba2bf">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N49547e268ca34f18b040cd46e904453c">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MAY_READ"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nb98f308c57874d709847a90f6c554b91">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Ne8a3301b6ea54cfa95e7f29504d2b659">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MAY_WRITE"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N517a5ef1462747949e395358608838f9">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N65f380dd192041f49c68767050392333">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#OWNS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_user_inline_policy"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMUser"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_user_inline_policy">
+    <rdfs:label>aws_iam_user_inline_policy</rdfs:label>
+    <rdfs:label>AwsIamUserInlinePolicy</rdfs:label>
+    <iam:implementedByCollection>aws_iam_user_inline_policy</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#InlinePolicy"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#BOUND_TO">
+    <rdfs:label>BOUND_TO</rdfs:label>
+    <iam:implementedByCollection>BOUND_TO</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N6c42a9f60b574b059db64656be0d8a4e">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_volume"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elastic_ip"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_aws_managed_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_db_snapshot"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_route_table"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_internet_gateway"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="Nf58e6ca6f4cb4cb0b87781c6e51cf4df">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elastic_ip"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_network_acl"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ebs_volume">
+    <rdfs:label>aws_ebs_volume</rdfs:label>
+    <rdfs:label>AwsEbsVolume</rdfs:label>
+    <iam:implementedByCollection>aws_ebs_volume</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N75b0cd438457410688c883335a15a222">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EBSVolume"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_elbv2_target_group">
+    <rdfs:label>aws_elbv2_target_group</rdfs:label>
+    <rdfs:label>AwsElbv2TargetGroup</rdfs:label>
+    <iam:implementedByCollection>aws_elbv2_target_group</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ELBv2TargetGroup"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity"/>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#HAS_ACCESS">
+    <rdfs:label>HAS_ACCESS</rdfs:label>
+    <iam:implementedByCollection>HAS_ACCESS</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N097118613d9a4525a33df2a5a97f8969">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N3a09683bab79439baa4cd5f6b12b1b82">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_route_table">
+    <rdfs:label>aws_route_table</rdfs:label>
+    <rdfs:label>AwsRouteTable</rdfs:label>
+    <iam:implementedByCollection>aws_route_table</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nf657957e06a14e1289e395abe894109a">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_vpc"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#RouteTable"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecs_service">
+    <rdfs:label>aws_ecs_service</rdfs:label>
+    <rdfs:label>AwsEcsService</rdfs:label>
+    <iam:implementedByCollection>aws_ecs_service</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Ncc8118dd098b4014b658c0a8d83032c8">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N56f4b19f9b074c139cde798c47c2dc8e">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task_definition"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECSService"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ELBv2TargetGroup">
+    <rdfs:label>ELBv2 Target Group</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_vpc_internet_gateway">
+    <rdfs:label>aws_vpc_internet_gateway</rdfs:label>
+    <rdfs:label>AwsVpcInternetGateway</rdfs:label>
+    <iam:implementedByCollection>aws_vpc_internet_gateway</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nbb0dd7bf9dea41e6bb1a53716a6a1c3f">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_vpc"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#InternetGateway"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_role">
+    <rdfs:label>aws_iam_role</rdfs:label>
+    <rdfs:label>AwsIamRole</rdfs:label>
+    <iam:implementedByCollection>aws_iam_role</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nb31fc21099d748a78a4f856a871556fa">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#HAS_ACCESS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N3fc11b3b64c34d49a622f0218f3e605f">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N612c765efe3943539be6a5d5197f6b4f">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MANAGES_PERMISSIONS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Ncac428c1faad492e984796da2cd9b448">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nca9d13da62fa45f4b78cc694db368e1d">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MAY_READ"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N5b2600b4b77a41ad96e06bb97af53298">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N520c0c60e14f4b45bd0508327ed0be3a">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#MAY_WRITE"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N98b8b82a64ec4f6b8af5fa3c36c617ad">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N3d1b6e21ea6348009d94508f08da5fa5">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#OWNS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_role_inline_policy"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMRole"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IdentityResource">
+    <rdfs:label>Identity Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#RedshiftCluster">
+    <rdfs:label>Redshift Cluster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_dynamodb">
+    <rdfs:label>aws_dynamodb</rdfs:label>
+    <rdfs:label>AwsDynamodb</rdfs:label>
+    <iam:implementedByCollection>aws_dynamodb</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DynamoDBTable"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_secretsmanager_secret">
+    <rdfs:label>aws_secretsmanager_secret</rdfs:label>
+    <rdfs:label>AwsSecretsmanagerSecret</rdfs:label>
+    <iam:implementedByCollection>aws_secretsmanager_secret</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecretsManagerSecret"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#SecurityGroupRule">
+    <rdfs:label>Security Group Rule</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_elastic_ip">
+    <rdfs:label>aws_elastic_ip</rdfs:label>
+    <rdfs:label>AwsElasticIp</rdfs:label>
+    <iam:implementedByCollection>aws_elastic_ip</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N969a93fdac7a4545bfac7f1ad1c99ccf">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ElasticIP"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_vpc">
+    <rdfs:label>aws_vpc</rdfs:label>
+    <rdfs:label>AwsVpc</rdfs:label>
+    <iam:implementedByCollection>aws_vpc</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N0e91ac28bbf54407bc2f8522121e1cad">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nd7fc0deb06854b06b72e9753b2f0a1e0">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_target_group"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_network_acl"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#VPC"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_group">
+    <rdfs:label>aws_iam_group</rdfs:label>
+    <rdfs:label>AwsIamGroup</rdfs:label>
+    <iam:implementedByCollection>aws_iam_group</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N2f87041ffdaa4d019c92a7b13967c7f0">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#OWNS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_group_inline_policy"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMGroup"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ebs_snapshot">
+    <rdfs:label>aws_ebs_snapshot</rdfs:label>
+    <rdfs:label>AwsEbsSnapshot</rdfs:label>
+    <iam:implementedByCollection>aws_ebs_snapshot</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N120d668f6bd04c878ed8d36ee197e181">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ebs_volume"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EBSSnapshot"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#StorageResource">
+    <rdfs:label>Storage Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EBSSnapshot">
+    <rdfs:label>EBS Snapshot</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#NetworkACL">
+    <rdfs:label>Network ACL</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_eni">
+    <rdfs:label>aws_eni</rdfs:label>
+    <rdfs:label>AwsEni</rdfs:label>
+    <iam:implementedByCollection>aws_eni</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N1cb3e51517134d489b0b4af245736778">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#BOUND_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="N46eef67336c344819c148b508fe8b2e1">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elastic_ip"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkInterface"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#Subnet">
+    <rdfs:label>Subnet</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMInstanceProfile">
+    <rdfs:label>IAM Instance Profile</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IdentityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMRole">
+    <rdfs:label>IAM Role</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMEntity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#KMSKey">
+    <rdfs:label>KMS Key</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#SecurityResource">
+    <rdfs:label>Security Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_eks_nodegroup">
+    <rdfs:label>aws_eks_nodegroup</rdfs:label>
+    <rdfs:label>AwsEksNodegroup</rdfs:label>
+    <iam:implementedByCollection>aws_eks_nodegroup</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N19e16795b187401e932f9217339616a8">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Na50f2256d25444e3a7d66a3fcf9965aa">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_cluster"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EKSNodeGroup"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_network_acl">
+    <rdfs:label>aws_network_acl</rdfs:label>
+    <rdfs:label>AwsNetworkAcl</rdfs:label>
+    <iam:implementedByCollection>aws_network_acl</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkACL"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#SecretsManagerSecret">
+    <rdfs:label>Secrets Manager Secret</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_autoscaling_group">
+    <rdfs:label>aws_autoscaling_group</rdfs:label>
+    <rdfs:label>AwsAutoscalingGroup</rdfs:label>
+    <iam:implementedByCollection>aws_autoscaling_group</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Nff95fa912a0f4a7398729cfede7f6218">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Ncb3bd95b1ea74e4ba24e9aa76829f75d">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N7798750fae0045f18afc4b9c1f1a01e9">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AutoScalingGroup"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#OWNS">
+    <rdfs:label>OWNS</rdfs:label>
+    <iam:implementedByCollection>OWNS</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nd48784ffa6ca4c5f9e79598f4ef11878">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N49607db0d1d049e1a9c1e97bd4974f3d">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group_inline_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role_inline_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user_inline_policy"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#S3Bucket">
+    <rdfs:label>S3 Bucket</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EBSVolume">
+    <rdfs:label>EBS Volume</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EC2SecurityGroup">
+    <rdfs:label>EC2 Security Group</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_eks_cluster">
+    <rdfs:label>aws_eks_cluster</rdfs:label>
+    <rdfs:label>AwsEksCluster</rdfs:label>
+    <iam:implementedByCollection>aws_eks_cluster</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N2f1bebbd59664227a5f18de6d4034991">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EKSCluster"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EKSCluster">
+    <rdfs:label>EKS Cluster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EFSFileSystem">
+    <rdfs:label>EFS File System</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecs_task">
+    <rdfs:label>aws_ecs_task</rdfs:label>
+    <rdfs:label>AwsEcsTask</rdfs:label>
+    <iam:implementedByCollection>aws_ecs_task</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N1e128ca101fb4a7bbb629520e5150884">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ecs_task_definition"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECSTask"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_efs_file_system">
+    <rdfs:label>aws_efs_file_system</rdfs:label>
+    <rdfs:label>AwsEfsFileSystem</rdfs:label>
+    <iam:implementedByCollection>aws_efs_file_system</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EFSFileSystem"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#AWSManagedPolicy">
+    <rdfs:label>AWS Managed Policy</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ManagedPolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EKSNodeGroup">
+    <rdfs:label>EKS Node Group</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_rds_cluster">
+    <rdfs:label>aws_rds_cluster</rdfs:label>
+    <rdfs:label>AwsRdsCluster</rdfs:label>
+    <iam:implementedByCollection>aws_rds_cluster</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N24091cec9da8420c9c51ba71078c3501">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_rds_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#RDSCluster"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ComputeResource">
+    <rdfs:label>Compute Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#MAY_READ">
+    <rdfs:label>MAY_READ</rdfs:label>
+    <iam:implementedByCollection>MAY_READ</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Nde98d5a2db41462d88a486e4c4484bf9">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N96938191b4f64e67af42bad5a159f2c5">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecs_task_definition">
+    <rdfs:label>aws_ecs_task_definition</rdfs:label>
+    <rdfs:label>AwsEcsTaskDefinition</rdfs:label>
+    <iam:implementedByCollection>aws_ecs_task_definition</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Ncac9ce6b5fd747b5b74efa66ef05802d">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECSTaskDefinition"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_lambda_function">
+    <rdfs:label>aws_lambda_function</rdfs:label>
+    <rdfs:label>AwsLambdaFunction</rdfs:label>
+    <iam:implementedByCollection>aws_lambda_function</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N42d417d27c334d529f3662cfc922039d">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_iam_role"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#LambdaFunction"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#VPCEndpoint">
+    <rdfs:label>VPC Endpoint</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECSTaskDefinition">
+    <rdfs:label>ECS Task Definition</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_docdb_cluster">
+    <rdfs:label>aws_docdb_cluster</rdfs:label>
+    <rdfs:label>AwsDocdbCluster</rdfs:label>
+    <iam:implementedByCollection>aws_docdb_cluster</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DocumentDBCluster"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#InternetGateway">
+    <rdfs:label>Internet Gateway</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#BALANCES">
+    <rdfs:label>BALANCES</rdfs:label>
+    <iam:implementedByCollection>BALANCES</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N17f6ff2006604b1ea631eeed749574bd">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N07732f5524194a1988e8098244055c95">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_target_group"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_group_inline_policy">
+    <rdfs:label>aws_iam_group_inline_policy</rdfs:label>
+    <rdfs:label>AwsIamGroupInlinePolicy</rdfs:label>
+    <iam:implementedByCollection>aws_iam_group_inline_policy</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#InlinePolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_redshift_cluster">
+    <rdfs:label>aws_redshift_cluster</rdfs:label>
+    <rdfs:label>AwsRedshiftCluster</rdfs:label>
+    <iam:implementedByCollection>aws_redshift_cluster</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#RedshiftCluster"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource">
+    <rdfs:label>Database Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#MAY_WRITE">
+    <rdfs:label>MAY_WRITE</rdfs:label>
+    <iam:implementedByCollection>MAY_WRITE</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N2ac59acdaa124d8abac47ae8eb1d441b">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N98a6c3d7f4ca4fea84157707dfdb807f">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_dynamodb"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_policy"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_user"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_s3_bucket"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#InlinePolicy">
+    <rdfs:label>Inline Policy</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMPolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource">
+    <rdfs:label>Networking Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#RDSInstance">
+    <rdfs:label>RDS Instance</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecr_repository">
+    <rdfs:label>aws_ecr_repository</rdfs:label>
+    <rdfs:label>AwsEcrRepository</rdfs:label>
+    <iam:implementedByCollection>aws_ecr_repository</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECRRepository"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#NATGateway">
+    <rdfs:label>NAT Gateway</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_security_group_rule">
+    <rdfs:label>aws_security_group_rule</rdfs:label>
+    <rdfs:label>AwsSecurityGroupRule</rdfs:label>
+    <iam:implementedByCollection>aws_security_group_rule</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityGroupRule"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#DynamoDBTable">
+    <rdfs:label>DynamoDB Table</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#AWSResource">
+    <rdfs:label>AWS Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_kms_alias">
+    <rdfs:label>aws_kms_alias</rdfs:label>
+    <rdfs:label>AwsKmsAlias</rdfs:label>
+    <iam:implementedByCollection>aws_kms_alias</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N1d01f9847114438695c0bb9f3b1d806b">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_kms"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#KMSAlias"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECSTask">
+    <rdfs:label>ECS Task</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_sqs_queue">
+    <rdfs:label>aws_sqs_queue</rdfs:label>
+    <rdfs:label>AwsSqsQueue</rdfs:label>
+    <iam:implementedByCollection>aws_sqs_queue</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N7f574a4e65d14600a1f5cda71b4ad6cf">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_sqs_queue"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SQSQueue"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecs_container_instance">
+    <rdfs:label>aws_ecs_container_instance</rdfs:label>
+    <rdfs:label>AwsEcsContainerInstance</rdfs:label>
+    <iam:implementedByCollection>aws_ecs_container_instance</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Ne1ef3a9e501c47ec9a29da85837e868c">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#LINKED_TO"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_ec2_instance"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECSContainerInstance"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_vpc_endpoint">
+    <rdfs:label>aws_vpc_endpoint</rdfs:label>
+    <rdfs:label>AwsVpcEndpoint</rdfs:label>
+    <iam:implementedByCollection>aws_vpc_endpoint</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#VPCEndpoint"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#KMSAlias">
+    <rdfs:label>KMS Alias</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#SecurityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#SQSQueue">
+    <rdfs:label>SQS Queue</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IntegrationResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_rds_instance">
+    <rdfs:label>aws_rds_instance</rdfs:label>
+    <rdfs:label>AwsRdsInstance</rdfs:label>
+    <iam:implementedByCollection>aws_rds_instance</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#RDSInstance"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#LINKED_TO">
+    <rdfs:label>LINKED_TO</rdfs:label>
+    <iam:implementedByCollection>LINKED_TO</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="N10dea04f059545af9644bd51ddfd762c">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_autoscaling_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_snapshot"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_container_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_service"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task_definition"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_nodegroup"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_kms_alias"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_lambda_function"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_sqs_queue"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N9e95cf7dc057492990affc561eb6b0da">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ebs_volume"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task_definition"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_instance_profile"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_iam_role"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_kms"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_sqs_queue"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_role_inline_policy">
+    <rdfs:label>aws_iam_role_inline_policy</rdfs:label>
+    <rdfs:label>AwsIamRoleInlinePolicy</rdfs:label>
+    <iam:implementedByCollection>aws_iam_role_inline_policy</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#InlinePolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#RDSSnapshot">
+    <rdfs:label>RDS Snapshot</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_account_admin">
+    <rdfs:label>aws_account_admin</rdfs:label>
+    <rdfs:label>AwsAccountAdmin</rdfs:label>
+    <iam:implementedByCollection>aws_account_admin</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_iam_instance_profile">
+    <rdfs:label>aws_iam_instance_profile</rdfs:label>
+    <rdfs:label>AwsIamInstanceProfile</rdfs:label>
+    <iam:implementedByCollection>aws_iam_instance_profile</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMInstanceProfile"/>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://iam.demo/ontology#CONTAINS">
+    <rdfs:label>CONTAINS</rdfs:label>
+    <iam:implementedByCollection>CONTAINS</iam:implementedByCollection>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="Ne8f8d355bfa444f4944629a6210175d0">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_autoscaling_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_security_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="N410c233fb9fc4d7ba28502d77ec2c7d2">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ec2_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_container_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_service"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eks_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elb_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_load_balancer"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_elbv2_target_group"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_eni"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_network_acl"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_rds_instance"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_redshift_cluster"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_security_group_rule"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_subnet"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_endpoint"/>
+          <rdf:Description rdf:about="http://iam.demo/ontology#aws_vpc_nat_gateway"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_security_group">
+    <rdfs:label>aws_security_group</rdfs:label>
+    <rdfs:label>AwsSecurityGroup</rdfs:label>
+    <iam:implementedByCollection>aws_security_group</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="Na754369f957c47cf975d5171bdcfcf07">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom rdf:resource="http://iam.demo/ontology#aws_security_group_rule"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EC2SecurityGroup"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ElasticIP">
+    <rdfs:label>Elastic IP</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#AutoScalingGroup">
+    <rdfs:label>Auto Scaling Group</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ami">
+    <rdfs:label>aws_ami</rdfs:label>
+    <rdfs:label>AwsAmi</rdfs:label>
+    <iam:implementedByCollection>aws_ami</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#EC2AMI"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#RDSCluster">
+    <rdfs:label>RDS Cluster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IntegrationResource">
+    <rdfs:label>Integration Resource</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#AWSResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ManagedPolicy">
+    <rdfs:label>Managed Policy</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMPolicy"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EC2AMI">
+    <rdfs:label>EC2 AMI</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://iam.demo/ontology#aws_ecs_cluster">
+    <rdfs:label>aws_ecs_cluster</rdfs:label>
+    <rdfs:label>AwsEcsCluster</rdfs:label>
+    <iam:implementedByCollection>aws_ecs_cluster</iam:implementedByCollection>
+    <iam:mappingStyle>COLLECTION</iam:mappingStyle>
+    <rdfs:subClassOf>
+      <owl:Restriction rdf:nodeID="N63d5978d0d7e4d64b749818ffc06301b">
+        <owl:onProperty rdf:resource="http://iam.demo/ontology#CONTAINS"/>
+        <owl:allValuesFrom>
+          <owl:Class rdf:nodeID="Nff7716e1d7c64bf7b4cc26aa22c8dbc5">
+            <owl:unionOf rdf:parseType="Collection">
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_container_instance"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_service"/>
+              <rdf:Description rdf:about="http://iam.demo/ontology#aws_ecs_task"/>
+            </owl:unionOf>
+          </owl:Class>
+        </owl:allValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ECSCluster"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#DocumentDBCluster">
+    <rdfs:label>DocumentDB Cluster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#DatabaseResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMPolicy">
+    <rdfs:label>IAM Policy</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IdentityResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#RouteTable">
+    <rdfs:label>Route Table</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMIdentity">
+    <rdfs:label>IAM Identity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IdentityResource"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#Principal"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#Principal">
+    <rdfs:label>Principal</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECSCluster">
+    <rdfs:label>ECS Cluster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECRRepository">
+    <rdfs:label>ECR Repository</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#StorageResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMGroup">
+    <rdfs:label>IAM Group</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMIdentity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#ECSService">
+    <rdfs:label>ECS Service</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#ComputeResource"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#IAMEntity">
+    <rdfs:label>IAM Entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#IAMIdentity"/>
+  </owl:Class>
+  <owl:Class rdf:about="https://w3id.org/arango-solutions/aws-ontology#EC2LoadBalancer">
+    <rdfs:label>EC2 Load Balancer</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/arango-solutions/aws-ontology#NetworkingResource"/>
+  </owl:Class>
+</rdf:RDF>

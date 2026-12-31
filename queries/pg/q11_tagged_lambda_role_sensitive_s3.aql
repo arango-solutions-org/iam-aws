@@ -1,0 +1,14 @@
+// Q11 - Tag traversal: Lambda functions tagged account:prod associated with an
+//       IAM role that can access an S3 bucket with sensitive data
+// Port: WITH kept; PARSE_COLLECTION(edge) checks retained on edge _id.
+WITH aws_s3_bucket, aws_iam_role
+FOR r IN aws_lambda_function
+  FILTER r.tenant_id == 2 && r.tags.account == "prod"
+  FOR v, e, p IN 2 OUTBOUND r LINKED_TO, HAS_ACCESS
+    FILTER
+      PARSE_COLLECTION(p.edges[0]._id) == "LINKED_TO" &&
+      PARSE_COLLECTION(p.edges[1]._id) == "HAS_ACCESS" &&
+      p.edges[0].target_kind == "aws_iam_role" &&
+      p.edges[1].target_kind == "aws_s3_bucket" &&
+      p.vertices[2].sensitive_data == true
+    RETURN p

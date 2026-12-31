@@ -1,0 +1,25 @@
+// Q10 - High-cardinality: non-admin roles that can assume a role which can write
+//       to an EC2 instance which can read from an S3 bucket
+// Port: WITH expanded to the union of destinations of all five edge collections.
+// Tuning (2026-07-13): OPTIONS uniqueVertices:"path" + parallelism:4 on the
+//       5-hop traversal — about 20% faster at production scale, rows unchanged.
+//       Same options measured NO benefit on the
+//       depth<=3 traversals (q06/q07) — see docs/indexing-evaluation.md.
+WITH aws_dynamodb, aws_ebs_volume, aws_ec2_instance, aws_ecs_task_definition,
+     aws_eks_cluster, aws_elb_load_balancer, aws_eni, aws_iam_group,
+     aws_iam_instance_profile, aws_iam_policy, aws_iam_role, aws_iam_user,
+     aws_kms, aws_lambda_function, aws_rds_cluster, aws_rds_instance,
+     aws_redshift_cluster, aws_s3_bucket, aws_sqs_queue, aws_subnet,
+     aws_vpc_endpoint
+FOR r IN aws_iam_role
+  FILTER r.tenant_id == 2 && r.is_administrator == false
+  FOR v, e, p IN 5 OUTBOUND r MAY_ASSUME, MAY_WRITE, LINKED_TO, ACTS_AS, MAY_READ
+      OPTIONS {uniqueVertices: "path", parallelism: 4}
+    FILTER
+      p.edges[0].target_kind == "aws_iam_role" &&
+      p.edges[1].target_kind == "aws_ec2_instance" &&
+      p.edges[2].target_kind == "aws_iam_instance_profile" &&
+      p.edges[3].target_kind == "aws_iam_role" &&
+      p.edges[4].target_kind == "aws_s3_bucket"
+    LIMIT 5000
+    RETURN p

@@ -1,0 +1,9 @@
+// Q2 - Instances with attached unencrypted EBS volumes
+// From queries/pg/q02: BOUND_TO -> attachedTo. The class filter stays, because
+//       attachedTo has several target classes.
+WITH ClassicLoadBalancer, EC2Instance, ELBv2LoadBalancer, ElasticIP, NetworkACL, VPC
+FOR volume IN EBSVolume
+  FILTER volume.tenantId == 2 && volume.encrypted == false
+  FOR v, e, p IN 1..1 OUTBOUND volume attachedTo
+    FILTER e.destinationClass == "EC2Instance"
+    RETURN p

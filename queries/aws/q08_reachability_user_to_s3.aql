@@ -1,0 +1,12 @@
+// Q8 - Reachability: paths between an IAM user and an S3 bucket,
+//      including indirect role assumptions (K_PATHS)
+// From queries/pg/q08: HAS_ACCESS -> hasEffectiveAccess, MAY_ASSUME -> canAssumeRole.
+WITH DynamoDBTable, EC2Instance, IAMGroup, IAMInstanceProfile, IAMRole, IAMUser,
+     LambdaFunction, NetworkInterface, RDSCluster, RDSInstance, RedshiftCluster,
+     S3Bucket
+FOR r IN IAMUser
+  FILTER r.arn == "arn:aws:iam::100000000002:user/acme-edge-svc-demo"
+  FOR bucket IN S3Bucket
+    FILTER bucket.arn == "arn:aws:s3:::acme-public-assets-demo"
+    FOR p IN 1..2 OUTBOUND K_PATHS r._id TO bucket._id hasEffectiveAccess, canAssumeRole
+      RETURN p

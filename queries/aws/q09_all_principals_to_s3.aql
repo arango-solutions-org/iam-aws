@@ -1,0 +1,28 @@
+// Q9 - Resource-type blast radius: all paths from all principals (incl. indirect)
+//      to S3 buckets
+// From queries/pg/q09: there the second leg follows every edge of the graph INTO the
+//       role (INBOUND ... GRAPH 'IAM_DEMO'). The ontology states three of those facts
+//       the other way round: a policy attached to a role reads
+//       role -hasPolicyAttachment-> policy, a node group of a cluster reads
+//       cluster -hasNodeGroup-> node group, and a cluster in a VPC reads
+//       cluster -belongsToVPC-> VPC. INBOUND on the whole IAM_AWS graph would
+//       lose them, so the second leg names its properties: the ones that can lie
+//       within two steps of a role, each in the direction its source edge ran.
+//       scripts/test_aws_queries.py derives this list from ontology/aws-mapping/.
+WITH AWSManagedPolicy, AutoScalingGroup, CustomerManagedPolicy, EC2Instance,
+     ECSCluster, ECSService, ECSTask, ECSTaskDefinition, EKSCluster, EKSNodeGroup,
+     IAMInstanceProfile, IAMRole, IAMUser, LambdaFunction, RDSCluster, Subnet, VPC
+FOR s3 IN S3Bucket
+  FILTER s3.tenantId == 2 AND s3.isRetired == false
+  FOR role, canAccess, canAccessPath IN 1 INBOUND s3 hasEffectiveAccess
+    FILTER role.tenantId == 2 AND
+      role.isRetired == false AND
+      canAccess.sourceClass == "IAMRole"
+    FOR node, edge, p IN 1..2 INBOUND role
+        canAssumeRole, canManagePermissions, canRead, canWrite, contains,
+        hasEffectiveAccess, hasExecutionRole, hasInstanceProfile, hasRole,
+        hasTaskDefinition, hasTaskExecutionRole, trusts, uses,
+        OUTBOUND belongsToVPC, OUTBOUND hasNodeGroup, OUTBOUND hasPolicyAttachment
+      LIMIT 5000
+      RETURN {vertices: APPEND(canAccessPath.vertices, p.vertices),
+              edges: APPEND(canAccessPath.edges, p.edges)}

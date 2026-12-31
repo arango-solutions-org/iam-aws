@@ -1,0 +1,21 @@
+// Q10 - High-cardinality: non-admin roles that can assume a role which can write
+//       to an EC2 instance which can read from an S3 bucket
+// From queries/pg/q10: MAY_ASSUME -> canAssumeRole, MAY_WRITE -> canWrite,
+//       LINKED_TO -> hasInstanceProfile, ACTS_AS -> hasRole, MAY_READ -> canRead.
+//       Hops 3 and 4 need no class filter any more (one target class each). As in the
+//       source query, hops 1, 2 and 5 are filtered by target class only, so
+//       canAssumeRole, canWrite and canRead can stand in for one another there.
+//       OPTIONS carried over unchanged.
+WITH CustomerManagedPolicy, DynamoDBTable, EC2Instance, IAMGroup,
+     IAMInstanceProfile, IAMRole, IAMUser, LambdaFunction, NetworkInterface,
+     RDSCluster, RDSInstance, RedshiftCluster, S3Bucket, VPCEndpoint
+FOR r IN IAMRole
+  FILTER r.tenantId == 2 && r.isAdministrator == false
+  FOR v, e, p IN 5 OUTBOUND r canAssumeRole, canWrite, hasInstanceProfile, hasRole, canRead
+      OPTIONS {uniqueVertices: "path", parallelism: 4}
+    FILTER
+      p.edges[0].destinationClass == "IAMRole" &&
+      p.edges[1].destinationClass == "EC2Instance" &&
+      p.edges[4].destinationClass == "S3Bucket"
+    LIMIT 5000
+    RETURN p

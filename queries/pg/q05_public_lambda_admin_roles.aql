@@ -1,0 +1,11 @@
+// Q5 - Publicly accessible Lambda functions with administrative IAM roles
+// Port: WITH expanded to all LINKED_TO destination collections.
+WITH aws_ebs_volume, aws_ec2_instance, aws_ecs_task_definition, aws_eks_cluster,
+     aws_elb_load_balancer, aws_iam_instance_profile, aws_iam_role, aws_kms,
+     aws_sqs_queue, aws_subnet
+FOR lambda IN aws_lambda_function
+  FILTER lambda.tenant_id == 2 && lambda.is_publicly_accessible == true
+  FOR v, e, p IN 1..1 OUTBOUND lambda LINKED_TO
+    FILTER p.edges[0].target_kind == "aws_iam_role" &&
+           p.vertices[1].is_administrator
+    RETURN p

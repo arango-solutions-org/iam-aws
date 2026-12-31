@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "iam-arangodb": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd <ABSOLUTE_PATH_TO_THIS_REPO> && set -a && . ./.env && set +a && export ARANGO_HOSTS=\"$ARANGO_ENDPOINT\" ARANGO_ROOT_USERNAME=\"$ARANGO_USER\" ARANGO_ROOT_PASSWORD=\"$ARANGO_PASSWORD\" ARANGO_DEFAULT_DB_NAME=\"$ARANGO_DATABASE\" && cd <ABSOLUTE_PATH_TO_YOUR_ARANGODB_MCP_SERVER> && exec .venv/bin/python main.py"
+      ],
+      "env": {
+        "ARANGO_VERIFY_SSL": "true"
+      }
+    }
+  }
+}

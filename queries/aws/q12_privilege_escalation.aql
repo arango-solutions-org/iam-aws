@@ -1,0 +1,23 @@
+// Q12 - Privilege escalation: paths where a low-privileged principal can escalate
+//       to an admin role via chained canAssumeRole
+// From queries/pg/q12: MAY_ASSUME -> canAssumeRole. Only a role or a user can be the
+//       subject of canAssumeRole, so the two source-class filters are gone.
+WITH IAMRole, IAMUser
+FOR admin IN IAMRole
+  FILTER admin.isAdministrator == true
+  FILTER admin.tenantId == 2
+  FILTER admin.isRetired == false
+  FILTER admin.recordState == 1
+  FOR v, e, p IN 1 INBOUND admin._id canAssumeRole
+    COLLECT neighbor = v._id INTO g = {admin, e}
+    FOR r, e2, p2 IN 0..2 INBOUND neighbor canAssumeRole
+      PRUNE e2.sourceClass == "IAMUser"
+      FILTER r.isAdministrator == true
+      FILTER r.tenantId == 2
+      FILTER r.isRetired == false
+      FILTER r.recordState == 1
+      FOR t IN g
+        RETURN {
+          vertices: APPEND([t.admin], p2.vertices),
+          edges: APPEND([t.e], p2.edges)
+        }

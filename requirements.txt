@@ -1,0 +1,4 @@
+# Core dependencies for every script in scripts/ (use a project virtualenv).
+python-arango>=8.0
+rdflib>=7.0
+arango-rdf>=2.0

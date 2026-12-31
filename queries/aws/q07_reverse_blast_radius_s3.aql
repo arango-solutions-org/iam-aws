@@ -1,0 +1,13 @@
+// Q7 - Reverse blast radius: all IAM roles that can access a specific S3 bucket,
+//      including indirect role assumptions
+// From queries/pg/q07: HAS_ACCESS -> hasEffectiveAccess, MAY_ASSUME -> canAssumeRole.
+//       As there, the filter on the third edge keeps only three-step chains.
+WITH IAMRole, IAMUser
+FOR s3 IN S3Bucket
+  FILTER s3.arn == 'arn:aws:s3:::acme-audit-logs-demo' AND s3.isRetired == false
+  FOR intermediateRole, canAccess IN 1 INBOUND s3 hasEffectiveAccess
+    FILTER canAccess.sourceClass == "IAMRole"
+    FOR v, e, p IN 1..3 INBOUND intermediateRole canAssumeRole
+      FILTER p.edges[2].sourceClass == "IAMRole"
+      FILTER v.isRetired == false
+      RETURN p

@@ -1,0 +1,5 @@
+// Q1 - S3 buckets with customer-managed KMS encryption key
+// Port: unchanged (single-collection query).
+FOR n_0 IN aws_s3_bucket
+  FILTER n_0.tenant_id == 2 AND n_0.default_encryption_type == "aws:kms"
+  RETURN n_0

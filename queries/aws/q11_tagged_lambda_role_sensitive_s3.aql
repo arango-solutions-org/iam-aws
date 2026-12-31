@@ -1,0 +1,15 @@
+// Q11 - Tag traversal: Lambda functions tagged account:prod associated with an
+//       IAM role that can access an S3 bucket with sensitive data
+// From queries/pg/q11: LINKED_TO -> hasExecutionRole, HAS_ACCESS -> hasEffectiveAccess.
+//       The checks on which edge collection each hop used are gone: from a Lambda
+//       function only hasExecutionRole applies, from a role only hasEffectiveAccess.
+WITH DynamoDBTable, EC2Instance, IAMGroup, IAMInstanceProfile, IAMRole, IAMUser,
+     LambdaFunction, NetworkInterface, RDSCluster, RDSInstance, RedshiftCluster,
+     S3Bucket
+FOR lambda IN LambdaFunction
+  FILTER lambda.tenantId == 2 && lambda.tags.account == "prod"
+  FOR v, e, p IN 2 OUTBOUND lambda hasExecutionRole, hasEffectiveAccess
+    FILTER
+      p.edges[1].destinationClass == "S3Bucket" &&
+      p.vertices[2].sensitiveData == true
+    RETURN p

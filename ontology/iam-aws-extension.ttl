@@ -1,0 +1,251 @@
+@prefix aws: <https://w3id.org/arango-solutions/aws-ontology#> .
+@prefix iamx: <http://iam.demo/ontology/aws-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+iamx:ClassicLoadBalancer a owl:Class ;
+    rdfs:label "ClassicLoadBalancer" ;
+    rdfs:comment "A Classic Load Balancer (Elastic Load Balancing, first generation)." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:EC2LoadBalancer .
+
+iamx:GroupInlinePolicy a owl:Class ;
+    rdfs:label "GroupInlinePolicy" ;
+    rdfs:comment "An inline policy embedded in an IAM user group." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:InlinePolicy .
+
+iamx:RoleInlinePolicy a owl:Class ;
+    rdfs:label "RoleInlinePolicy" ;
+    rdfs:comment "An inline policy embedded in an IAM role." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:InlinePolicy .
+
+iamx:UserInlinePolicy a owl:Class ;
+    rdfs:label "UserInlinePolicy" ;
+    rdfs:comment "An inline policy embedded in an IAM user." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:InlinePolicy .
+
+iamx:accountId a owl:DatatypeProperty ;
+    rdfs:label "accountId" ;
+    rdfs:comment "Source attribute account_id." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:clusterAvailabilityStatus a owl:DatatypeProperty ;
+    rdfs:label "clusterAvailabilityStatus" ;
+    rdfs:comment "Source attribute cluster_availability_status." ;
+    rdfs:domain aws:RedshiftCluster ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:connectivityType a owl:DatatypeProperty ;
+    rdfs:label "connectivityType" ;
+    rdfs:comment "Source attribute connectivity_type." ;
+    rdfs:domain aws:NATGateway ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:defaultEncryptionType a owl:DatatypeProperty ;
+    rdfs:label "defaultEncryptionType" ;
+    rdfs:comment "Source attribute default_encryption_type." ;
+    rdfs:domain aws:S3Bucket ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:dnsName a owl:DatatypeProperty ;
+    rdfs:label "dnsName" ;
+    rdfs:comment "Source attribute dns_name." ;
+    rdfs:domain iamx:ELBv2LoadBalancer ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:enforceInboundRulesOnPrivateLinkTraffic a owl:DatatypeProperty ;
+    rdfs:label "enforceInboundRulesOnPrivateLinkTraffic" ;
+    rdfs:comment "Source attribute enforce_inbound_rules_on_private_link_traffic." ;
+    rdfs:domain iamx:ELBv2LoadBalancer ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:recordState a owl:DatatypeProperty ;
+    rdfs:label "recordState" ;
+    rdfs:comment "Source attribute record_state." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:integer .
+
+iamx:groupName a owl:DatatypeProperty ;
+    rdfs:label "groupName" ;
+    rdfs:comment "Source attribute group_name." ;
+    rdfs:domain aws:EC2SecurityGroup ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:ipAddressType a owl:DatatypeProperty ;
+    rdfs:label "ipAddressType" ;
+    rdfs:comment "Source attribute ip_address_type." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:launchType a owl:DatatypeProperty ;
+    rdfs:label "launchType" ;
+    rdfs:comment "Source attribute launch_type." ;
+    rdfs:domain aws:ECSTask ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:loadBalancerType a owl:DatatypeProperty ;
+    rdfs:label "loadBalancerType" ;
+    rdfs:comment "Source attribute load_balancer_type." ;
+    rdfs:domain iamx:ELBv2LoadBalancer ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:loadBalances a owl:ObjectProperty ;
+    rdfs:label "loadBalances" ;
+    rdfs:comment "The load balancer distributes traffic to this target." ;
+    rdfs:domain aws:EC2LoadBalancer ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range aws:AWSResource .
+
+iamx:logsTo a owl:ObjectProperty ;
+    rdfs:label "logsTo" ;
+    rdfs:comment "The resource delivers its access logs to this bucket." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range aws:S3Bucket .
+
+iamx:networkMode a owl:DatatypeProperty ;
+    rdfs:label "networkMode" ;
+    rdfs:comment "Source attribute network_mode." ;
+    rdfs:domain aws:ECSTaskDefinition ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:tenantId a owl:DatatypeProperty ;
+    rdfs:label "tenantId" ;
+    rdfs:comment "Source attribute tenant_id." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:integer .
+
+iamx:pidMode a owl:DatatypeProperty ;
+    rdfs:label "pidMode" ;
+    rdfs:comment "Source attribute pid_mode." ;
+    rdfs:domain aws:ECSTaskDefinition ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:privateIpAddress a owl:DatatypeProperty ;
+    rdfs:label "privateIpAddress" ;
+    rdfs:comment "Source attribute private_ip_address." ;
+    rdfs:domain aws:ElasticIP ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:protocolVersion a owl:DatatypeProperty ;
+    rdfs:label "protocolVersion" ;
+    rdfs:comment "Source attribute protocol_version." ;
+    rdfs:domain aws:ELBv2TargetGroup ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:proxiedBy a owl:ObjectProperty ;
+    rdfs:label "proxiedBy" ;
+    rdfs:comment "The role is reachable through this account administrator." ;
+    rdfs:domain aws:IAMRole ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range iamx:AccountAdmin .
+
+iamx:registeredBy a owl:DatatypeProperty ;
+    rdfs:label "registeredBy" ;
+    rdfs:comment "Source attribute registered_by." ;
+    rdfs:domain aws:ECSTaskDefinition ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:requiresCompatibilities a owl:DatatypeProperty ;
+    rdfs:label "requiresCompatibilities" ;
+    rdfs:comment "Source attribute requires_compatibilities." ;
+    rdfs:domain aws:ECSTaskDefinition ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:runsOn a owl:ObjectProperty ;
+    rdfs:label "runsOn" ;
+    rdfs:comment "The compute resource this one executes on (an ECS task on a container instance, a container instance on an EC2 instance)." ;
+    rdfs:domain aws:ComputeResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range aws:ComputeResource ;
+    rdfs:subPropertyOf aws:dependsOn .
+
+iamx:scheme a owl:DatatypeProperty ;
+    rdfs:label "scheme" ;
+    rdfs:comment "Source attribute scheme." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:sensitiveData a owl:DatatypeProperty ;
+    rdfs:label "sensitiveData" ;
+    rdfs:comment "Source attribute sensitive_data." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:boolean .
+
+iamx:sourceDestCheck a owl:DatatypeProperty ;
+    rdfs:label "sourceDestCheck" ;
+    rdfs:comment "Source attribute source_dest_check." ;
+    rdfs:domain aws:NetworkInterface ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:boolean .
+
+iamx:storageTier a owl:DatatypeProperty ;
+    rdfs:label "storageTier" ;
+    rdfs:comment "Source attribute storage_tier." ;
+    rdfs:domain aws:EBSSnapshot ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:string .
+
+iamx:isRetired a owl:DatatypeProperty ;
+    rdfs:label "isRetired" ;
+    rdfs:comment "Source attribute is_retired." ;
+    rdfs:domain aws:AWSResource ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:boolean .
+
+iamx:trusts a owl:ObjectProperty ;
+    rdfs:label "trusts" ;
+    rdfs:comment "The role's trust policy names this principal as allowed to assume it." ;
+    rdfs:domain aws:IAMRole ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range aws:IAMEntity .
+
+iamx:volumeSize a owl:DatatypeProperty ;
+    rdfs:label "volumeSize" ;
+    rdfs:comment "Source attribute volume_size." ;
+    rdfs:domain aws:EBSSnapshot ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:range xsd:integer .
+
+iamx:AccountAdmin a owl:Class ;
+    rdfs:label "AccountAdmin" ;
+    rdfs:comment "Whoever administers an AWS account as a whole. The source data uses it for two things: an account's root user, and an unnamed stand-in for the outside administrators (single sign-on, the parent organization) that a role is proxied by. Read from the data, not confirmed by its owner." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:IdentityResource .
+
+iamx:ELBv2LoadBalancer a owl:Class ;
+    rdfs:label "ELBv2LoadBalancer" ;
+    rdfs:comment "An Application, Network or Gateway Load Balancer (Elastic Load Balancing v2)." ;
+    rdfs:isDefinedBy <http://iam.demo/ontology/aws-ext> ;
+    rdfs:subClassOf aws:EC2LoadBalancer .
+
+<http://iam.demo/ontology/aws-ext> a owl:Ontology ;
+    rdfs:label "IAM demo extension of the AWS Resource Ontology" ;
+    rdfs:comment "Terms the IAM demo's data needs and the AWS Resource Ontology does not define. Imports that ontology and adds to it in a separate namespace; it changes nothing in it. Generated from ontology/aws-mapping/extension.csv by scripts/build_aws_extension.py." ;
+    owl:imports <https://w3id.org/arango-solutions/aws-ontology> .
+

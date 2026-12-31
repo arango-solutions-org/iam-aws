@@ -1,0 +1,61 @@
+attribute,on,holders,term,status,target_name,convert,synthetic,note
+account_id,vertex,*,iamx:accountId,extension,accountId,,no,aws has an AWSAccount class but no link from a resource to it; kept as a plain id.
+cidr_block,vertex,aws_subnet|aws_vpc,aws:cidrBlock,exact,cidrBlock,,no,
+cluster_availability_status,vertex,aws_redshift_cluster,iamx:clusterAvailabilityStatus,extension,clusterAvailabilityStatus,,no,
+connectivity_type,vertex,aws_vpc_nat_gateway,iamx:connectivityType,extension,connectivityType,,no,
+create_time,vertex,*,aws:creationDate,mapped,creationDate,epoch-ms-to-datetime,yes,Epoch milliseconds in the data; xsd:dateTime in aws.
+default_encryption_type,vertex,aws_s3_bucket,iamx:defaultEncryptionType,extension,defaultEncryptionType,,yes,aws:encrypted is only a yes/no; q01 filters on the value (aws:kms).
+dns_name,vertex,aws_elbv2_load_balancer,iamx:dnsName,extension,dnsName,,no,"aws:dnsName exists but is declared for Route53RecordSet, so it cannot be used on a load balancer."
+domain,vertex,aws_elastic_ip,aws:domain,exact,domain,,no,
+encrypted,vertex,aws_ebs_snapshot|aws_ebs_volume,aws:encrypted,exact,encrypted,,yes,Used by q02.
+enforce_inbound_rules_on_private_link_traffic,vertex,aws_elbv2_load_balancer,iamx:enforceInboundRulesOnPrivateLinkTraffic,extension,enforceInboundRulesOnPrivateLinkTraffic,,no,
+record_state,vertex,*,iamx:recordState,extension,recordState,,yes,Record status in the source system (1 = current); q04 and q12 filter on it.
+environment,vertex,*,aws:environment,exact,environment,,no,
+resource_uid,vertex,*,aws:arn,mapped,arn,,yes,The ARN; aws declares it the key of a resource. Used by q06-q08.
+from_port,vertex,aws_security_group_rule,aws:fromPort,exact,fromPort,string-to-integer,no,String in the data; xsd:integer in aws.
+group_id,vertex,aws_security_group_rule,aws:hasSecurityGroupRule,relationship,groupId,,no,The rule's reference to its group; the aws:hasSecurityGroupRule edge already carries it.
+group_name,vertex,aws_security_group,iamx:groupName,extension,groupName,,no,aws:resourceName is already taken by the name attribute on the same collection.
+ip_address_type,vertex,aws_elbv2_load_balancer|aws_elbv2_target_group,iamx:ipAddressType,extension,ipAddressType,,no,
+ip_protocol,vertex,aws_security_group_rule,aws:protocol,mapped,protocol,,no,
+is_administrator,vertex,aws_iam_role|aws_iam_user,aws:isAdministrator,exact,isAdministrator,,yes,"Used by q04, q05, q10, q12."
+is_default,vertex,aws_vpc,aws:isDefault,exact,isDefault,,no,
+is_publicly_accessible,vertex,aws_ec2_instance|aws_lambda_function|aws_rds_instance|aws_s3_bucket,aws:isPubliclyAccessible,exact,isPubliclyAccessible,,yes,Used by q03-q05.
+kms_master_key_id,vertex,aws_s3_bucket,aws:encryptedWith,relationship,kmsMasterKeyId,,yes,"A key ARN stored on the bucket; in aws that is an edge to the KMSKey. This graph stores the attribute, which q01 reads."
+launch_type,vertex,aws_ecs_task,iamx:launchType,extension,launchType,,no,"aws:launchType exists but is declared for ECSService, not ECSTask."
+load_balancer_type,vertex,aws_elbv2_load_balancer,iamx:loadBalancerType,extension,loadBalancerType,,no,
+last_scanned_at,vertex,*,,drop,,,no,Source-system scan bookkeeping; no query reads it.
+name,vertex,*,aws:resourceName,mapped,resourceName,,yes,
+network_mode,vertex,aws_ecs_task_definition,iamx:networkMode,extension,networkMode,,no,
+tenant_id,vertex,*,iamx:tenantId,extension,tenantId,,yes,Tenant scope of the source system; every query filters on it.
+owner,vertex,*,,drop,,,no,Source-system bookkeeping; no query reads it.
+pid_mode,vertex,aws_ecs_task_definition,iamx:pidMode,extension,pidMode,,no,
+port,vertex,aws_elbv2_target_group,aws:port,exact,port,string-to-integer,no,String in the data; xsd:integer in aws.
+private_ip_address,vertex,aws_elastic_ip,iamx:privateIpAddress,extension,privateIpAddress,,no,"aws:privateIpAddress exists but is declared for NetworkInterface, not ElasticIP."
+protocol,vertex,aws_elbv2_target_group,aws:protocol,exact,protocol,,no,
+protocol_version,vertex,aws_elbv2_target_group,iamx:protocolVersion,extension,protocolVersion,,no,
+public_ip_address,vertex,aws_elastic_ip,aws:publicIP,mapped,publicIP,,no,
+region,vertex,*,aws:belongsToRegion,relationship,region,,yes,aws models the region as a node (AWSRegion). This graph stores it as an attribute: an edge from every resource to a handful of region nodes would only create supernodes.
+registered_by,vertex,aws_ecs_task_definition,iamx:registeredBy,extension,registeredBy,,no,
+requires_compatibilities,vertex,aws_ecs_task_definition,iamx:requiresCompatibilities,extension,requiresCompatibilities,,no,
+route_table_id,vertex,aws_route_table,aws:resourceId,mapped,resourceId,,no,
+scheme,vertex,aws_elb_load_balancer|aws_elbv2_load_balancer,iamx:scheme,extension,scheme,,no,
+sensitive_data,vertex,aws_ec2_instance|aws_s3_bucket,iamx:sensitiveData,extension,sensitiveData,,yes,"aws:dataClassification is a level (public ... restricted), not a yes/no; q03 and q11 filter on the flag."
+source_dest_check,vertex,aws_eni,iamx:sourceDestCheck,extension,sourceDestCheck,,no,
+sqs_managed_sse_enabled,vertex,aws_sqs_queue,aws:encrypted,mapped,encrypted,,no,SSE-SQS switched on means the queue is encrypted.
+state,vertex,aws_ebs_snapshot|aws_ebs_volume|aws_elbv2_load_balancer|aws_subnet|aws_vpc|aws_vpc_nat_gateway,aws:resourceState,mapped,resourceState,,no,
+status,vertex,aws_ecs_cluster|aws_eni,aws:resourceState,mapped,resourceState,,no,
+storage_tier,vertex,aws_ebs_snapshot,iamx:storageTier,extension,storageTier,,no,
+tags,vertex,*,aws:hasTag,relationship,tags,,yes,aws models tags as Tag nodes. This graph stores the embedded object; q11 reads tags.account.
+target_type,vertex,aws_elbv2_target_group,aws:targetType,exact,targetType,,no,
+is_retired,vertex,*,iamx:isRetired,extension,isRetired,,yes,"Soft-delete flag of the source system; q04, q07 and q09 filter on it."
+to_port,vertex,aws_security_group_rule,aws:toPort,exact,toPort,string-to-integer,no,String in the data; xsd:integer in aws.
+type,vertex,*,,drop,,,no,The same constant on every document.
+update_time,vertex,*,aws:lastModifiedDate,mapped,lastModifiedDate,epoch-ms-to-datetime,yes,Epoch milliseconds in the data; xsd:dateTime in aws.
+volume_id,vertex,aws_ebs_snapshot,aws:createdFrom,relationship,volumeId,,no,The snapshot's reference to its volume; the aws:createdFrom edge already carries it.
+volume_size,vertex,aws_ebs_snapshot,iamx:volumeSize,extension,volumeSize,,no,"aws:volumeSize exists but is declared for EBSVolume, not EBSSnapshot."
+volume_type,vertex,aws_ebs_volume,aws:volumeType,exact,volumeType,,no,
+source_kind,edge,*,,physical,sourceClass,endpoint-class,yes,"Copy of the source vertex's collection name, kept so traversals can filter without loading the vertex; holds the class name in the mapped graph."
+target_kind,edge,*,,physical,destinationClass,endpoint-class,yes,Copy of the target vertex's collection name; the vertex-centric indexes and 7 of the 13 queries depend on it. Holds the class name in the mapped graph.
+tenant_id,edge,*,iamx:tenantId,physical,tenantId,,yes,OWL has no attributes on relationships; kept on the edge as in the source.
+is_retired,edge,*,iamx:isRetired,physical,isRetired,,yes,OWL has no attributes on relationships; kept on the edge as in the source.
+update_time,edge,*,aws:lastModifiedDate,physical,lastModifiedDate,epoch-ms-to-datetime,yes,OWL has no attributes on relationships; kept on the edge as in the source.

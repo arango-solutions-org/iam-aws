@@ -1,0 +1,14 @@
+// Q3 - Publicly accessible EC2 instances that can access sensitive data (S3)
+// From queries/pg/q03: LINKED_TO -> hasInstanceProfile, ACTS_AS -> hasRole,
+//       HAS_ACCESS -> hasEffectiveAccess. The first hop needs no class filter any more:
+//       hasInstanceProfile only leads to an instance profile.
+WITH DynamoDBTable, EC2Instance, IAMGroup, IAMInstanceProfile, IAMRole, IAMUser,
+     LambdaFunction, NetworkInterface, RDSCluster, RDSInstance, RedshiftCluster,
+     S3Bucket
+FOR ec2 IN EC2Instance
+  FILTER ec2.tenantId == 2 && ec2.isPubliclyAccessible == true
+  FOR v, e, p IN 3 OUTBOUND ec2 hasInstanceProfile, hasRole, hasEffectiveAccess
+    FILTER
+      p.edges[2].destinationClass == "S3Bucket" &&
+      p.vertices[3].sensitiveData == true
+    RETURN p

@@ -1,0 +1,36 @@
+term,kind,parent,domain,range,comment
+iamx:AccountAdmin,class,aws:IdentityResource,,,"Whoever administers an AWS account as a whole. The source data uses it for two things: an account's root user, and an unnamed stand-in for the outside administrators (single sign-on, the parent organization) that a role is proxied by. Read from the data, not confirmed by its owner."
+iamx:ClassicLoadBalancer,class,aws:EC2LoadBalancer,,,"A Classic Load Balancer (Elastic Load Balancing, first generation)."
+iamx:ELBv2LoadBalancer,class,aws:EC2LoadBalancer,,,"An Application, Network or Gateway Load Balancer (Elastic Load Balancing v2)."
+iamx:GroupInlinePolicy,class,aws:InlinePolicy,,,An inline policy embedded in an IAM user group.
+iamx:RoleInlinePolicy,class,aws:InlinePolicy,,,An inline policy embedded in an IAM role.
+iamx:UserInlinePolicy,class,aws:InlinePolicy,,,An inline policy embedded in an IAM user.
+iamx:trusts,object,,aws:IAMRole,aws:IAMEntity,The role's trust policy names this principal as allowed to assume it.
+iamx:runsOn,object,aws:dependsOn,aws:ComputeResource,aws:ComputeResource,"The compute resource this one executes on (an ECS task on a container instance, a container instance on an EC2 instance)."
+iamx:loadBalances,object,,aws:EC2LoadBalancer,aws:AWSResource,The load balancer distributes traffic to this target.
+iamx:logsTo,object,,aws:AWSResource,aws:S3Bucket,The resource delivers its access logs to this bucket.
+iamx:proxiedBy,object,,aws:IAMRole,iamx:AccountAdmin,The role is reachable through this account administrator.
+iamx:accountId,datatype,,aws:AWSResource,xsd:string,Source attribute account_id.
+iamx:clusterAvailabilityStatus,datatype,,aws:RedshiftCluster,xsd:string,Source attribute cluster_availability_status.
+iamx:connectivityType,datatype,,aws:NATGateway,xsd:string,Source attribute connectivity_type.
+iamx:defaultEncryptionType,datatype,,aws:S3Bucket,xsd:string,Source attribute default_encryption_type.
+iamx:dnsName,datatype,,iamx:ELBv2LoadBalancer,xsd:string,Source attribute dns_name.
+iamx:enforceInboundRulesOnPrivateLinkTraffic,datatype,,iamx:ELBv2LoadBalancer,xsd:string,Source attribute enforce_inbound_rules_on_private_link_traffic.
+iamx:recordState,datatype,,aws:AWSResource,xsd:integer,Source attribute record_state.
+iamx:groupName,datatype,,aws:EC2SecurityGroup,xsd:string,Source attribute group_name.
+iamx:ipAddressType,datatype,,aws:AWSResource,xsd:string,Source attribute ip_address_type.
+iamx:launchType,datatype,,aws:ECSTask,xsd:string,Source attribute launch_type.
+iamx:loadBalancerType,datatype,,iamx:ELBv2LoadBalancer,xsd:string,Source attribute load_balancer_type.
+iamx:networkMode,datatype,,aws:ECSTaskDefinition,xsd:string,Source attribute network_mode.
+iamx:tenantId,datatype,,aws:AWSResource,xsd:integer,Source attribute tenant_id.
+iamx:pidMode,datatype,,aws:ECSTaskDefinition,xsd:string,Source attribute pid_mode.
+iamx:privateIpAddress,datatype,,aws:ElasticIP,xsd:string,Source attribute private_ip_address.
+iamx:protocolVersion,datatype,,aws:ELBv2TargetGroup,xsd:string,Source attribute protocol_version.
+iamx:registeredBy,datatype,,aws:ECSTaskDefinition,xsd:string,Source attribute registered_by.
+iamx:requiresCompatibilities,datatype,,aws:ECSTaskDefinition,xsd:string,Source attribute requires_compatibilities.
+iamx:scheme,datatype,,aws:AWSResource,xsd:string,Source attribute scheme.
+iamx:sensitiveData,datatype,,aws:AWSResource,xsd:boolean,Source attribute sensitive_data.
+iamx:sourceDestCheck,datatype,,aws:NetworkInterface,xsd:boolean,Source attribute source_dest_check.
+iamx:storageTier,datatype,,aws:EBSSnapshot,xsd:string,Source attribute storage_tier.
+iamx:isRetired,datatype,,aws:AWSResource,xsd:boolean,Source attribute is_retired.
+iamx:volumeSize,datatype,,aws:EBSSnapshot,xsd:integer,Source attribute volume_size.

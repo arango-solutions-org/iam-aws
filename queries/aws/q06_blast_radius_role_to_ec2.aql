@@ -1,0 +1,15 @@
+// Q6 - Blast radius: all EC2 instances a specific role can access,
+//      including indirect role assumptions (canAssumeRole*1..3 -> hasEffectiveAccess)
+// From queries/pg/q06: MAY_ASSUME -> canAssumeRole, HAS_ACCESS -> hasEffectiveAccess.
+//       canAssumeRole only leads to a role, so the path-level class filter is gone.
+WITH DynamoDBTable, EC2Instance, IAMGroup, IAMInstanceProfile, IAMRole, IAMUser,
+     LambdaFunction, NetworkInterface, RDSCluster, RDSInstance, RedshiftCluster,
+     S3Bucket
+FOR r IN IAMRole
+  FILTER r.arn == 'arn:aws:iam::100000000002:role/acme-assume-seed'
+  FOR role, roleEdge, rolePath IN 1..3 OUTBOUND r canAssumeRole
+    FOR ec2, ec2Edge, ec2Path IN 1..1 OUTBOUND role hasEffectiveAccess
+      FILTER ec2Edge.destinationClass == 'EC2Instance'
+      LIMIT 5000
+      RETURN {vertices: APPEND(rolePath.vertices, ec2Path.vertices),
+              edges: APPEND(rolePath.edges, ec2Path.edges)}

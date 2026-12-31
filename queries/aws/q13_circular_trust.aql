@@ -1,0 +1,12 @@
+// Q13 - Circular trust: 3-cycles of canAssumeRole role assumptions
+// From queries/pg/q13: MAY_ASSUME -> canAssumeRole (a join on the edge collection,
+//       so no WITH).
+FOR a_to_b IN canAssumeRole
+  FILTER a_to_b._from < a_to_b._to
+  FOR b_to_c IN canAssumeRole
+    FILTER b_to_c._from == a_to_b._to
+    FILTER b_to_c._to < a_to_b._to
+    FOR c_to_a IN canAssumeRole
+      FILTER c_to_a._to == a_to_b._from
+        AND c_to_a._from == b_to_c._to
+      RETURN [a_to_b._from, a_to_b._to, b_to_c._to]

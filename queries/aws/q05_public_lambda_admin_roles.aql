@@ -1,0 +1,9 @@
+// Q5 - Publicly accessible Lambda functions with administrative IAM roles
+// From queries/pg/q05: LINKED_TO -> hasExecutionRole, which only leads to a role,
+//       so the class filter is gone.
+WITH IAMRole
+FOR lambda IN LambdaFunction
+  FILTER lambda.tenantId == 2 && lambda.isPubliclyAccessible == true
+  FOR v, e, p IN 1..1 OUTBOUND lambda hasExecutionRole
+    FILTER p.vertices[1].isAdministrator
+    RETURN p

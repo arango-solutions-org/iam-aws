@@ -1,0 +1,5 @@
+// Q1 - S3 buckets with customer-managed KMS encryption key
+// From queries/pg/q01: collection and attribute names only.
+FOR bucket IN S3Bucket
+  FILTER bucket.tenantId == 2 AND bucket.defaultEncryptionType == "aws:kms"
+  RETURN bucket

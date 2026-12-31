@@ -1,0 +1,18 @@
+// Q4 - Publicly accessible EC2 instances with administrative IAM roles
+// From queries/pg/q04: LINKED_TO -> hasInstanceProfile, ACTS_AS -> hasRole. Neither
+//       hop needs a class filter any more: each property has one target class.
+WITH IAMInstanceProfile, IAMRole
+FOR ec2 IN EC2Instance
+  FILTER ec2.tenantId == 2
+  FILTER ec2.recordState == 1
+  FILTER ec2.isPubliclyAccessible == true
+  FILTER ec2.isRetired == false
+  FOR v, e, p IN 2 OUTBOUND ec2 hasInstanceProfile, hasRole
+    FILTER p.vertices[1].tenantId == 2
+    FILTER p.vertices[1].recordState == 1
+    FILTER p.vertices[1].isRetired == false
+    FILTER p.vertices[2].tenantId == 2
+    FILTER p.vertices[2].recordState == 1
+    FILTER p.vertices[2].isRetired == false
+    FILTER p.vertices[2].isAdministrator == true
+    RETURN p

@@ -1,0 +1,21 @@
+// Q4 - Publicly accessible EC2 instances with administrative IAM roles
+// Port: WITH expanded to all LINKED_TO destinations + aws_iam_role.
+WITH aws_ebs_volume, aws_ec2_instance, aws_ecs_task_definition, aws_eks_cluster,
+     aws_elb_load_balancer, aws_iam_instance_profile, aws_iam_role, aws_kms,
+     aws_sqs_queue, aws_subnet
+FOR ec2 IN aws_ec2_instance
+  FILTER ec2.tenant_id == 2
+  FILTER ec2.record_state == 1
+  FILTER ec2.is_publicly_accessible == true
+  FILTER ec2.is_retired == false
+  FOR v, e, p IN 2 OUTBOUND ec2 LINKED_TO, ACTS_AS
+    FILTER p.edges[0].target_kind == "aws_iam_instance_profile"
+    FILTER p.vertices[1].tenant_id == 2
+    FILTER p.vertices[1].record_state == 1
+    FILTER p.vertices[1].is_retired == false
+    FILTER p.edges[1].target_kind == "aws_iam_role"
+    FILTER p.vertices[2].tenant_id == 2
+    FILTER p.vertices[2].record_state == 1
+    FILTER p.vertices[2].is_retired == false
+    FILTER p.vertices[2].is_administrator == true
+    RETURN p
